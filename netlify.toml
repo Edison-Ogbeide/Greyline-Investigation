@@ -511,3 +511,8 @@
   from = "/media/pre-commitment/sample-report.pdf"
   to = "/services/pre-commitment-intelligence-assessment/"
   status = 301
+
+[[redirects]]
+  from = "/media/provenance/specimen-report.pdf"
+  to = "/services/document-authenticity-assessment/"
+  status = 301

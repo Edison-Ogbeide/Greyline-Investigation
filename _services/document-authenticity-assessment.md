@@ -16,7 +16,6 @@ checks:
 receive: "A written assessment that says whether the file is consistent with being genuine, not consistent, or can't be determined, and why."
 turnaround: "3 to 7 working days once we have a usable file."
 limits: "Few files can be proved genuine beyond doubt, and we don't give a yes or no that the evidence can't support. We don't identify speakers by voice. This is an advisory report, not expert evidence for court."
-sample: "/media/provenance/specimen-report.pdf"
 faq:
   - q: "Do you need the original?"
     a: "For photos, audio and video, send the original file if you have it. Screenshots and forwarded copies lose detail. For paper documents a good scan is usually enough."
