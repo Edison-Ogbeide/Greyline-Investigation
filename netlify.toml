@@ -5,10 +5,6 @@
 [build.environment]
   RUBY_VERSION = "3.3.11"
 
-# Security headers, applied to every response, plus a noindex/noarchive
-# directive while the site is a holding page: search engines should not
-# index, follow, or cache a copy of anything here until the business
-# resumes trading.
 [[headers]]
   for = "/*"
   [headers.values]
@@ -17,26 +13,506 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
-    X-Robots-Tag = "noindex, nofollow, noarchive"
 
-# The holding page itself stays a normal 200. This rule must come before
-# the catch-all below so the homepage isn't swept into the 410 response.
-[[redirects]]
-  from = "/"
-  to = "/"
-  status = 200
+# Old addresses. First match wins. None use force, so a page that exists is
+# always served and the /* rules at the end only catch retired ones.
 
-# Every previously published URL (services, capabilities, enquiry forms,
-# locations, legal pages, etc.) now returns 410 Gone: a permanent-removal
-# signal telling crawlers and browsers this content no longer exists and
-# should not be retried, re-indexed, or cached, rather than a disguised
-# 200 that looks like the page is still live at that address.
-#
-# Netlify does not honour status = 410 when the target is "/" (it falls
-# back to a plain 404); pointing the rule at a dedicated static file is
-# the documented workaround that actually serves a true 410.
 [[redirects]]
-  from = "/*"
-  to = "/410.html"
-  status = 410
-  force = true
+  from = "/greyline-romance-fraud-investigation"
+  to = "/services/ai-romance-fraud-verification/"
+  status = 301
+
+[[redirects]]
+  from = "/greyline-romance-fraud-investigation.html"
+  to = "/services/ai-romance-fraud-verification/"
+  status = 301
+
+[[redirects]]
+  from = "/services/relationship-authenticity-verification"
+  to = "/services/ai-romance-fraud-verification/"
+  status = 301
+
+[[redirects]]
+  from = "/services/relationship-monitoring"
+  to = "/services/ai-romance-fraud-verification/"
+  status = 301
+
+[[redirects]]
+  from = "/research/ai-romance-fraud-how-the-threat-has-evolved"
+  to = "/services/ai-romance-fraud-verification/"
+  status = 301
+
+[[redirects]]
+  from = "/GL-RFI-2026-0142_Sample-Report.pdf"
+  to = "/services/ai-romance-fraud-verification/"
+  status = 301
+
+[[redirects]]
+  from = "/greyline-pre-commitment-vetting"
+  to = "/services/pre-commitment-intelligence-assessment/"
+  status = 301
+
+[[redirects]]
+  from = "/greyline-pre-commitment-vetting.html"
+  to = "/services/pre-commitment-intelligence-assessment/"
+  status = 301
+
+[[redirects]]
+  from = "/services/background-verification-diaspora"
+  to = "/services/pre-commitment-intelligence-assessment/"
+  status = 301
+
+[[redirects]]
+  from = "/services/identity-consistency-verification"
+  to = "/services/pre-commitment-intelligence-assessment/"
+  status = 301
+
+[[redirects]]
+  from = "/GL-PCV-2026-0312_Sample-Report.pdf"
+  to = "/services/pre-commitment-intelligence-assessment/"
+  status = 301
+
+[[redirects]]
+  from = "/greyline-digital-footprint-analysis"
+  to = "/services/digital-exposure-profile-personal/"
+  status = 301
+
+[[redirects]]
+  from = "/greyline-digital-footprint-analysis.html"
+  to = "/services/digital-exposure-profile-personal/"
+  status = 301
+
+[[redirects]]
+  from = "/dark-web-sweep"
+  to = "/services/digital-exposure-profile-personal/"
+  status = 301
+
+[[redirects]]
+  from = "/dark-web-sweep.html"
+  to = "/services/digital-exposure-profile-personal/"
+  status = 301
+
+[[redirects]]
+  from = "/services/digital-exposure-intelligence"
+  to = "/services/digital-exposure-profile-personal/"
+  status = 301
+
+[[redirects]]
+  from = "/services/dark-web-exposure-report"
+  to = "/services/digital-exposure-profile-personal/"
+  status = 301
+
+[[redirects]]
+  from = "/services/executive-exposure-profile"
+  to = "/services/digital-exposure-profile-personal/"
+  status = 301
+
+[[redirects]]
+  from = "/services/executive-exposure-intelligence"
+  to = "/services/digital-exposure-profile-personal/"
+  status = 301
+
+[[redirects]]
+  from = "/products/mirror"
+  to = "/services/digital-exposure-profile-personal/"
+  status = 301
+
+[[redirects]]
+  from = "/GL-DFA-2026-0207_Sample-Report.pdf"
+  to = "/services/digital-exposure-profile-personal/"
+  status = 301
+
+[[redirects]]
+  from = "/services/personal-threat-monitoring"
+  to = "/services/personal-threat-intelligence/"
+  status = 301
+
+[[redirects]]
+  from = "/corporate-intelligence"
+  to = "/services/counterparty-intelligence-report/"
+  status = 301
+
+[[redirects]]
+  from = "/corporate-intelligence.html"
+  to = "/services/counterparty-intelligence-report/"
+  status = 301
+
+[[redirects]]
+  from = "/services/corporate-intelligence"
+  to = "/services/counterparty-intelligence-report/"
+  status = 301
+
+[[redirects]]
+  from = "/services/corporate-intelligence.html"
+  to = "/services/counterparty-intelligence-report/"
+  status = 301
+
+[[redirects]]
+  from = "/services/vendor-intelligence-report"
+  to = "/services/counterparty-intelligence-report/"
+  status = 301
+
+[[redirects]]
+  from = "/services/ma-integrity-intelligence"
+  to = "/services/counterparty-intelligence-report/"
+  status = 301
+
+[[redirects]]
+  from = "/capabilities/corporate-intelligence/*"
+  to = "/services/counterparty-intelligence-report/"
+  status = 301
+
+[[redirects]]
+  from = "/greyline-pre-hire-intelligence"
+  to = "/services/candidate-risk-intelligence/"
+  status = 301
+
+[[redirects]]
+  from = "/greyline-pre-hire-intelligence.html"
+  to = "/services/candidate-risk-intelligence/"
+  status = 301
+
+[[redirects]]
+  from = "/services/executive-intelligence-brief"
+  to = "/services/candidate-risk-intelligence/"
+  status = 301
+
+[[redirects]]
+  from = "/products/buildwatch"
+  to = "/products/verify/"
+  status = 301
+
+[[redirects]]
+  from = "/products/siteverify"
+  to = "/products/verify/"
+  status = 301
+
+[[redirects]]
+  from = "/locations/nigeria"
+  to = "/products/verify/"
+  status = 301
+
+[[redirects]]
+  from = "/locations/nigeria-uk"
+  to = "/products/verify/"
+  status = 301
+
+[[redirects]]
+  from = "/products/provenance"
+  to = "/services/document-authenticity-assessment/"
+  status = 301
+
+[[redirects]]
+  from = "/services/voice-authentication-vishing-detection"
+  to = "/services/document-authenticity-assessment/"
+  status = 301
+
+[[redirects]]
+  from = "/services/ai-generated-evidence-detection"
+  to = "/services/document-authenticity-assessment/"
+  status = 301
+
+[[redirects]]
+  from = "/services/synthetic-media-authenticity-report"
+  to = "/services/document-authenticity-assessment/"
+  status = 301
+
+[[redirects]]
+  from = "/submit-inquiry"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/inquiry"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/inquiry.html"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/start"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/start.html"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/checkout"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/checkout.html"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/cart"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/cart.html"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/order"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/order.html"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/intake"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/intake.html"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/received"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/received.html"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/thank-you"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/thank-you.html"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/order/*"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/intake/*"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/engagement"
+  to = "/#how"
+  status = 301
+
+[[redirects]]
+  from = "/pricing"
+  to = "/#how"
+  status = 301
+
+[[redirects]]
+  from = "/pricing.html"
+  to = "/#how"
+  status = 301
+
+[[redirects]]
+  from = "/about-us"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/about-us.html"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/about.html"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/method/*"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/disclaimer.html"
+  to = "/disclaimer/"
+  status = 301
+
+[[redirects]]
+  from = "/terms-of-use.html"
+  to = "/terms-of-use/"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy.html"
+  to = "/privacy-policy/"
+  status = 301
+
+[[redirects]]
+  from = "/cookie-policy.html"
+  to = "/cookie-policy/"
+  status = 301
+
+[[redirects]]
+  from = "/greyline-continuous-intelligence"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/greyline-continuous-intelligence.html"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/osint-digital-intelligence"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/osint-digital-intelligence.html"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/cybersecurity"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/cybersecurity.html"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/fraud-financial-investigations"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/fraud-financial-investigations.html"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/litigation-legal-support"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/litigation-legal-support.html"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/relationship-intelligence"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/relationship-intelligence.html"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/services.html"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/case-studies.html"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/insights.html"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/sitemap"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/services/*"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/products/*"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/capabilities/*"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/training/*"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/research/*"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/insights/*"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/case-studies/*"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/locations/*"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/monitoring-retainer/*"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/media/mirror/*"
+  to = "/services/digital-exposure-profile-personal/"
+  status = 301
+
+[[redirects]]
+  from = "/media/shield/*"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/media/pre-commitment/sample-report.pdf"
+  to = "/services/pre-commitment-intelligence-assessment/"
+  status = 301
+
+[[redirects]]
+  from = "/media/provenance/specimen-report.pdf"
+  to = "/services/document-authenticity-assessment/"
+  status = 301

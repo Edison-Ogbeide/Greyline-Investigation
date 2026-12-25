@@ -1,18 +1,39 @@
 title: Greyline Investigations
-description: "Website under development. Not currently trading or accepting clients."
+description: >-
+  Greyline checks people, companies, documents and property for private
+  clients and businesses in the UK and Nigeria. Confidential, with a written report.
 url: "https://greylineinvestigations.co.uk"
 baseurl: ""
-theme: null
 
-# Jekyll excludes dotfiles by default. .well-known/security.txt needs
-# an explicit include or it never reaches _site.
+company:
+  legal_name: "Greyline Investigations Limited"
+  company_number: "17121990"
+  registered_office: "Swan Building, 20 Swan Street, Manchester"
+  email: "cases@greylineinvestigations.co.uk"
+  phone: "+44 7350 166 483"
+  ga_id: "G-DJ4GE5YL09"
+
+groups:
+  - "For you and your family"
+  - "For your business"
+  - "Property and evidence"
+
+# Jekyll skips dotfiles unless told otherwise.
 include:
   - .well-known
 
-exclude:
-  - Gemfile
-  - Gemfile.lock
-  - README.txt
-  - LICENSE.txt
-  - node_modules
-  - vendor
+collections:
+  services:
+    output: true
+    permalink: /services/:path/
+
+defaults:
+  - scope: { path: "", type: services }
+    values: { layout: service }
+  - scope: { path: "" }
+    values: { layout: default }
+
+plugins:
+  - jekyll-sitemap
+
+exclude: [Gemfile, Gemfile.lock, README.md, netlify.toml, vendor, node_modules]

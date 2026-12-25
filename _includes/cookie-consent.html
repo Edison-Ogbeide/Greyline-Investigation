@@ -1,0 +1,41 @@
+<div id="cookie-banner" hidden role="region" aria-label="Cookie consent">
+	<div class="wrap">
+		<p>May we use Google Analytics to see how people use this site? It only runs if you accept. <a href="/cookie-policy/">Cookie policy</a></p>
+		<div>
+			<button type="button" class="btn" data-consent="rejected">Decline</button>
+			<button type="button" class="btn" data-consent="accepted">Accept</button>
+		</div>
+	</div>
+</div>
+<script>
+(function () {
+	var KEY = 'greyline-cookie-consent', GA_ID = '{{ site.company.ga_id }}';
+	var banner = document.getElementById('cookie-banner'), stored = null;
+
+	function loadAnalytics() {
+		if (window.gtag) return;
+		window.dataLayer = window.dataLayer || [];
+		window.gtag = function () { dataLayer.push(arguments); };
+		gtag('js', new Date());
+		gtag('config', GA_ID);
+		var s = document.createElement('script');
+		s.async = true;
+		s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+		document.head.appendChild(s);
+	}
+
+	try { stored = localStorage.getItem(KEY); } catch (e) {}
+	if (stored === 'accepted') loadAnalytics();
+	else if (stored !== 'rejected') banner.hidden = false;
+
+	banner.addEventListener('click', function (e) {
+		var choice = e.target.getAttribute('data-consent');
+		if (!choice) return;
+		try { localStorage.setItem(KEY, choice); } catch (err) {}
+		banner.hidden = true;
+		if (choice === 'accepted') loadAnalytics();
+		else if (window.gtag) location.reload(); // withdrawing consent: stop analytics now
+	});
+	document.getElementById('cookie-prefs').addEventListener('click', function () { banner.hidden = false; });
+})();
+</script>
