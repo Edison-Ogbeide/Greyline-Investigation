@@ -14,7 +14,21 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
 
-# Old addresses. First match wins. None use force, so a page that exists is
+# The Nigerian domain sends every visitor to the same page on the main domain,
+# so search engines see one site. These need force because the pages exist.
+[[redirects]]
+  from = "https://greylineinvestigations.com.ng/*"
+  to = "https://greylineinvestigations.co.uk/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.greylineinvestigations.com.ng/*"
+  to = "https://greylineinvestigations.co.uk/:splat"
+  status = 301
+  force = true
+
+# Old addresses. First match wins. None of these use force, so a page that exists is
 # always served and the /* rules at the end only catch retired ones.
 
 [[redirects]]
