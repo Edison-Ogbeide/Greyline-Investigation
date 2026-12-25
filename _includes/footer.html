@@ -1,0 +1,31 @@
+<footer class="site-foot">
+	<div class="wrap">
+		<div>
+			<p class="brand">Greyline Investigations</p>
+			<p><a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a><br>
+			<a href="tel:{{ site.company.phone | remove: ' ' }}">{{ site.company.phone }}</a></p>
+		</div>
+		<ul>
+			{% assign services = site.services | sort: "order" %}{% for s in services %}<li><a href="{{ s.url }}">{{ s.title }}</a></li>
+			{% endfor %}
+		</ul>
+		<ul>
+			<li><a href="/about/">About</a></li>
+			<li><a href="/contact/">Contact</a></li>
+			<li><a href="/privacy-policy/">Privacy policy</a></li>
+			<li><a href="/cookie-policy/">Cookie policy</a></li>
+			<li><button type="button" id="cookie-prefs">Cookie preferences</button></li>
+			<li><a href="/terms-of-use/">Terms of use</a></li>
+			<li><a href="/disclaimer/">Disclaimer</a></li>
+		</ul>
+	</div>
+	<div class="wrap foot-legal">
+		<p>&copy; {{ 'now' | date: "%Y" }} {{ site.company.legal_name }}. Registered in England and Wales, no. {{ site.company.company_number }}. {{ site.company.registered_office }}.</p>
+		<p class="social">
+			<a href="https://www.linkedin.com/company/112581265/" rel="noopener">LinkedIn</a>
+			<a href="https://www.instagram.com/greyline_investigations/" rel="noopener">Instagram</a>
+			<a href="https://www.facebook.com/profile.php?id=61575888642173" rel="noopener">Facebook</a>
+			<a href="https://x.com/GreyLineINVGT" rel="noopener">X</a>
+		</p>
+	</div>
+</footer>

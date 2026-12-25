@@ -1,0 +1,36 @@
+---
+layout: default
+---
+<article>
+	<div class="wrap page service-head">
+		<p class="back"><a href="/#services">All services</a></p>
+		<h1>{{ page.question }}</h1>
+		<p class="service-name">{{ page.title }}</p>
+		<p class="lead">{{ page.intro }}</p>
+	</div>
+	<div class="wrap service-body">
+		<div>
+			{% if page.alert %}<p class="alert">{{ page.alert }}</p>{% endif %}
+			<h2>What we check</h2>
+			<ul class="checks">
+				{% for c in page.checks %}<li>{{ c }}</li>
+				{% endfor %}
+			</ul>
+			<h2>What we can't promise</h2>
+			<p>{{ page.limits }}</p>
+			{% if page.faq %}<h2>Common questions</h2>
+			{% for f in page.faq %}<h3>{{ f.q }}</h3>
+			<p>{{ f.a }}</p>
+			{% endfor %}{% endif %}
+		</div>
+		<aside>
+			<dl>
+				<dt>You receive</dt><dd>{{ page.receive }}</dd>
+				<dt>Usual time</dt><dd>{{ page.turnaround }}</dd>
+				<dt>Cost</dt><dd>A fixed fee, agreed in writing before we start.</dd>
+				{% if page.sample %}<dt>Example</dt><dd><a href="{{ page.sample }}">Read a sample report (PDF)</a>. The case in it is fictional.</dd>{% endif %}
+			</dl>
+			<a class="btn" href="/contact/?service={{ page.title | url_encode }}">Ask about this</a>
+		</aside>
+	</div>
+</article>

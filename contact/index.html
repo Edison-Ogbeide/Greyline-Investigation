@@ -1,0 +1,79 @@
+---
+title: "Contact"
+description: "Contact Greyline Investigations in confidence. Send a short outline and we will reply within 24 hours."
+---
+<div class="wrap page contact">
+	<div>
+		<h1>Tell us what's happening.</h1>
+		<p class="lead">A few lines are enough. Please leave out names, bank details and evidence until we have spoken and a confidentiality agreement is in place.</p>
+		<p>We reply within 24 hours. Contacting us doesn't commit you to anything.</p>
+		<p><a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a><br><a href="tel:{{ site.company.phone | remove: ' ' }}">{{ site.company.phone }}</a></p>
+		<p class="alert">If you or someone else is in immediate danger, call 999 first.</p>
+	</div>
+
+	<div>
+		<!-- Netlify Forms picks this up at deploy time. Keep name="inquiry" so submissions stay in the existing list. -->
+		<form id="inquiry-form" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+			<input type="hidden" name="form-name" value="inquiry">
+			<p hidden><label>Leave this empty <input name="bot-field"></label></p>
+
+			<label for="full-name">Your name</label>
+			<input id="full-name" name="full-name" autocomplete="name" required>
+
+			<label for="email">Email</label>
+			<input type="email" id="email" name="email" autocomplete="email" required>
+
+			<label for="phone">Phone <span>(optional)</span></label>
+			<input type="tel" id="phone" name="phone" autocomplete="tel">
+
+			<label for="service">What do you need?</label>
+			<select id="service" name="inquiry-type">
+				<option>Not sure yet</option>
+				{% assign services = site.services | sort: "order" %}{% for s in services %}<option>{{ s.title }}</option>
+				{% endfor %}<option>Something else</option>
+			</select>
+
+			<label for="summary">A short outline</label>
+			<textarea id="summary" name="nature-of-matter" rows="6" required></textarea>
+
+			<label class="tick"><input type="checkbox" name="confirm-privacy" required> <span>I have read the <a href="/privacy-policy/">privacy policy</a>.</span></label>
+
+			<button class="btn" type="submit">Send in confidence</button>
+			<p class="alert" id="form-error" role="alert" hidden>Your message didn't send. Please try again, or email <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>.</p>
+		</form>
+		<div id="form-done" tabindex="-1" hidden>
+			<h2>Message sent.</h2>
+			<p>We will reply within 24 hours, by email unless you gave a phone number.</p>
+		</div>
+	</div>
+</div>
+<script>
+(function () {
+	var form = document.getElementById('inquiry-form'), btn = form.querySelector('button');
+	var error = document.getElementById('form-error'), done = document.getElementById('form-done');
+	var wanted = new URLSearchParams(location.search).get('service');
+	Array.prototype.forEach.call(form.elements.service.options, function (o) { if (o.value === wanted) o.selected = true; });
+
+	form.addEventListener('submit', function (e) {
+		e.preventDefault();
+		error.hidden = true;
+		btn.disabled = true;
+		btn.textContent = 'Sending';
+		fetch('/', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+			body: new URLSearchParams(new FormData(form)).toString()
+		}).then(function (r) {
+			if (!r.ok) throw new Error(r.status);
+			form.hidden = true;
+			done.hidden = false;
+			done.focus();
+			if (window.gtag) gtag('event', 'inquiry_submitted', { event_category: 'engagement' });
+		}).catch(function () {
+			btn.disabled = false;
+			btn.textContent = 'Send in confidence';
+			error.hidden = false;
+		});
+	});
+})();
+</script>

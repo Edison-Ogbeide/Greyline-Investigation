@@ -1,53 +1,54 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Greyline Investigations</title>
-<meta name="description" content="Greyline Investigations Limited has not commenced trading and is not currently providing services or accepting clients. Please check back in September 2027.">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-  :root { color-scheme: light dark; }
-  html, body {
-    height: 100%;
-    margin: 0;
-    background: #0b1320;
-    color: #e8ecf2;
-    font-family: Georgia, 'Times New Roman', serif;
-  }
-  body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-    box-sizing: border-box;
-  }
-  main {
-    max-width: 38rem;
-    text-align: center;
-  }
-  h1 {
-    margin: 0 0 1.5rem;
-    font-size: 1.1rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #9fb0c9;
-  }
-  p {
-    margin: 0 0 1rem;
-    font-size: 1.15rem;
-    line-height: 1.6;
-  }
-  p:last-child { margin-bottom: 0; }
-</style>
-</head>
-<body>
-<main>
-  <h1>Greyline Investigations</h1>
-  <p><strong>Website under development</strong></p>
-  <p>Greyline Investigations Limited has not commenced trading and is not currently providing services or accepting clients.</p>
-  <p>Please check back in September 2027 for further updates.</p>
-</main>
-</body>
-</html>
+---
+title: "Greyline Investigations | Background checks, fraud checks and site verification"
+---
+<section class="hero">
+	<div class="wrap">
+		<div>
+			<h1>Know who and what you're dealing with.</h1>
+			<p class="lead">We check people, companies, documents and property for private clients and businesses. You get a written report that shows where every finding came from.</p>
+			<p class="hero-act"><a class="btn" href="/contact/">Tell us what's happening</a> <a href="tel:{{ site.company.phone | remove: ' ' }}">or call {{ site.company.phone }}</a></p>
+		</div>
+		<img src="/images/sprig.png" width="215" height="385" alt="">
+	</div>
+</section>
+
+<section class="wrap services" id="services">
+	<h2>What do you need to find out?</h2>
+	{% for g in site.groups %}
+	{% assign list = site.services | where: "group", g | sort: "order" %}
+	{% if list.size > 0 %}
+	<div class="group">
+		<h3>{{ g }}</h3>
+		<ul>
+			{% for s in list %}
+			<li><a href="{{ s.url }}">
+				<span class="q">{{ s.question }}</span>
+				<span class="n"><strong>{{ s.title }}</strong> {{ s.line }}</span>
+			</a></li>
+			{% endfor %}
+		</ul>
+	</div>
+	{% endif %}
+	{% endfor %}
+</section>
+
+<section class="how" id="how">
+	<div class="wrap">
+		<h2>How it works</h2>
+		<ol>
+			<li><h3>You write or call</h3><p>A short outline is enough. Leave out names and evidence for now.</p></li>
+			<li><h3>We talk it through</h3><p>We reply within 24 hours, arrange a confidential call and tell you whether we can help.</p></li>
+			<li><h3>You get a fixed fee</h3><p>The scope, the timescale and the price, in writing. Nothing starts until you sign.</p></li>
+			<li><h3>You get your report</h3><p>What we found, where we found it, and what we could not confirm.</p></li>
+		</ol>
+	</div>
+</section>
+
+<section class="wrap split">
+	<h2>Discreet and lawful</h2>
+	<div>
+		<p>We work from public information, records we can lawfully obtain, and material you have the right to share with us. We don't hack accounts, intercept messages or pretend to be someone else to get information.</p>
+		<p>If we find nothing wrong, the report says so.</p>
+		<p><a href="/about/">Who we are and what we refuse to do</a></p>
+	</div>
+</section>
