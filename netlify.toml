@@ -69,7 +69,7 @@
 
 [[redirects]]
   from = "/GL-PCV-2026-0312_Sample-Report.pdf"
-  to = "/media/pre-commitment/sample-report.pdf"
+  to = "/services/pre-commitment-intelligence-assessment/"
   status = 301
 
 [[redirects]]
@@ -505,4 +505,9 @@
 [[redirects]]
   from = "/media/shield/*"
   to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/media/pre-commitment/sample-report.pdf"
+  to = "/services/pre-commitment-intelligence-assessment/"
   status = 301

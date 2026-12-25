@@ -16,7 +16,6 @@ checks:
 receive: "A written report with each finding sourced and dated, and a call to go through it."
 turnaround: "10 to 14 working days. Work in Nigeria is timed separately."
 limits: "This is not a criminal record check. In the UK those records aren't open to us, and only official channels can release them. Some records abroad are incomplete. The report says what we could not confirm."
-sample: "/media/pre-commitment/sample-report.pdf"
 faq:
   - q: "Will they know?"
     a: "The desk research doesn't involve contacting them. If you want local enquiries, we agree with you beforehand how they will be made."
