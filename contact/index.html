@@ -2,64 +2,90 @@
 title: "Contact"
 description: "Contact Greyline Investigations in confidence. Send a short outline and we will reply within 24 hours."
 ---
-<div class="wrap page contact">
-	<div>
-		<h1>Tell us what's happening.</h1>
-		<p class="lead">A few lines are enough. Please leave out names, bank details and evidence until we have spoken and a confidentiality agreement is in place.</p>
-		<p>We reply within 24 hours. Contacting us doesn't commit you to anything.</p>
-		<p><a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a><br><a href="tel:{{ site.company.phone | remove: ' ' }}">{{ site.company.phone }}</a></p>
-		<p class="alert">If you or someone else is in immediate danger, call 999 first.</p>
+<section class="page-hero">
+	<div class="container">
+		<span class="eyebrow">Contact</span>
+		<h1>Tell us <em>what's happening.</em></h1>
+		<p>A few lines are enough. We reply within 24 hours, and contacting us doesn't commit you to anything.</p>
 	</div>
+</section>
+{% include breadcrumb.html %}
 
-	<div>
-		<!-- Netlify Forms picks this up at deploy time. Keep name="inquiry" so submissions stay in the existing list. -->
-		<form id="inquiry-form" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-			<input type="hidden" name="form-name" value="inquiry">
-			<p hidden><label>Leave this empty <input name="bot-field"></label></p>
+<section>
+	<div class="inquiry">
+		<div>
+			<span class="eyebrow">Confidential inquiry</span>
+			<h2>Begin in <em>confidence</em>.</h2>
+			<hr class="rule">
+			<p>Please leave out names, bank details and evidence until we have spoken and a confidentiality agreement is in place.</p>
+			<p class="note">If you or someone else is in immediate danger, call 999 first.</p>
+			<ol class="trust">
+				<li><span aria-hidden="true">01.</span><div><strong>You write or call</strong>A short outline is enough.</div></li>
+				<li><span aria-hidden="true">02.</span><div><strong>We talk it through</strong>A confidential call, where we tell you whether we can help.</div></li>
+				<li><span aria-hidden="true">03.</span><div><strong>You get a fixed fee</strong>The scope, the timescale and the price, in writing. Nothing starts until you sign.</div></li>
+			</ol>
+			<dl class="direct">
+				<div><dt>Email</dt><dd><a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a></dd></div>
+				<div><dt>Phone</dt><dd><a href="tel:{{ site.company.phone | remove: ' ' }}">{{ site.company.phone }}</a></dd></div>
+				<div><dt>Registered office</dt><dd>{{ site.company.registered_office }}</dd></div>
+			</dl>
+		</div>
 
-			<label for="full-name">Your name</label>
-			<input id="full-name" name="full-name" autocomplete="name" required>
+		<div class="panel" id="inquiry">
+			<!-- Netlify Forms picks this up at deploy time. Keep name="inquiry" so submissions stay in the existing list. -->
+			<form id="inquiry-form" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+				<input type="hidden" name="form-name" value="inquiry">
+				<p hidden><label>Leave this empty <input name="bot-field"></label></p>
 
-			<label for="email">Email <span id="email-optional" hidden>(optional)</span></label>
-			<input type="email" id="email" name="email" autocomplete="email" required>
+				<div class="field"><label for="full-name">Your name</label>
+				<input id="full-name" name="full-name" autocomplete="name" required></div>
 
-			<label for="phone">Phone <span id="phone-optional">(optional)</span></label>
-			<input type="tel" id="phone" name="phone" autocomplete="tel">
+				<div class="pair">
+					<div class="field"><label for="email">Email <span id="email-optional" hidden>(optional)</span></label>
+					<input type="email" id="email" name="email" autocomplete="email" required></div>
+					<div class="field"><label for="phone">Phone <span id="phone-optional">(optional)</span></label>
+					<input type="tel" id="phone" name="phone" autocomplete="tel"></div>
+				</div>
 
-			<label for="safe-contact">How is it safe for us to reply?</label>
-			<p class="hint" id="safe-hint">Choose something nobody else can read or answer.</p>
-			<select id="safe-contact" name="safe-contact" aria-describedby="safe-hint" required>
-				<option value="">Choose one</option>
-				<option>Email only</option>
-				<option>Phone only</option>
-				<option>Email or phone</option>
-			</select>
+				<hr>
 
-			<label for="contact-avoid">Anything we should avoid? <span>(optional)</span></label>
-			<p class="hint" id="avoid-hint">For example, don't leave a voicemail, or only call before 5pm.</p>
-			<input id="contact-avoid" name="contact-avoid" aria-describedby="avoid-hint">
+				<div class="field"><label for="safe-contact">How is it safe for us to reply?</label>
+				<p class="hint" id="safe-hint">Choose something nobody else can read or answer.</p>
+				<select id="safe-contact" name="safe-contact" aria-describedby="safe-hint" required>
+					<option value="">Choose one</option>
+					<option>Email only</option>
+					<option>Phone only</option>
+					<option>Email or phone</option>
+				</select></div>
 
-			<label for="service">What do you need?</label>
-			<select id="service" name="inquiry-type">
-				<option>Not sure yet</option>
-				{% assign services = site.services | sort: "order" %}{% for s in services %}<option>{{ s.title }}</option>
-				{% endfor %}<option>Something else</option>
-			</select>
+				<div class="field"><label for="contact-avoid">Anything we should avoid? <span>(optional)</span></label>
+				<p class="hint" id="avoid-hint">For example, don't leave a voicemail, or only call before 5pm.</p>
+				<input id="contact-avoid" name="contact-avoid" aria-describedby="avoid-hint"></div>
 
-			<label for="summary">A short outline</label>
-			<textarea id="summary" name="nature-of-matter" rows="6" required></textarea>
+				<hr>
 
-			<label class="tick"><input type="checkbox" name="confirm-privacy" required> <span>I have read the <a href="/privacy-policy/">privacy policy</a>.</span></label>
+				<div class="field"><label for="service">What do you need?</label>
+				<select id="service" name="inquiry-type">
+					<option>Not sure yet</option>
+					{% assign services = site.services | sort: "order" %}{% for s in services %}<option>{{ s.title }}</option>
+					{% endfor %}<option>Something else</option>
+				</select></div>
 
-			<button class="btn" type="submit">Send in confidence</button>
-			<p class="alert" id="form-error" role="alert" hidden>Your message didn't send. Please try again, or email <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>.</p>
-		</form>
-		<div id="form-done" tabindex="-1" hidden>
-			<h2>Message sent.</h2>
-			<p>We will reply within 24 hours, in the way you told us is safe.</p>
+				<div class="field"><label for="summary">A short outline</label>
+				<textarea id="summary" name="nature-of-matter" rows="6" required></textarea></div>
+
+				<label class="tick"><input type="checkbox" name="confirm-privacy" required> <span>I have read the <a href="/privacy-policy/">privacy policy</a>.</span></label>
+
+				<button class="btn" type="submit">Send in confidence</button>
+				<p class="note" id="form-error" role="alert" hidden>Your message didn't send. Please try again, or email <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>.</p>
+			</form>
+			<div id="form-done" tabindex="-1" hidden>
+				<h2>Message <em>sent</em>.</h2>
+				<p>We will reply within 24 hours, in the way you told us is safe.</p>
+			</div>
 		</div>
 	</div>
-</div>
+</section>
 <script>
 (function () {
 	var form = document.getElementById('inquiry-form'), btn = form.querySelector('button');

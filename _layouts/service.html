@@ -1,36 +1,101 @@
 ---
 layout: default
 ---
-<article>
-	<div class="wrap page service-head">
-		<p class="back"><a href="/#services">All services</a></p>
-		<h1>{{ page.question }}</h1>
-		<p class="service-name">{{ page.title }}</p>
-		<p class="lead">{{ page.intro }}</p>
+<section class="page-hero">
+	<div class="container">
+		<span class="eyebrow">{{ page.group }} &middot; Service</span>
+		<h1>{{ page.title }}</h1>
+		<p>{{ page.line }}</p>
 	</div>
-	<div class="wrap service-body">
-		<div>
-			{% if page.alert %}<p class="alert">{{ page.alert }}</p>{% endif %}
-			<h2>What we check</h2>
-			<ul class="checks">
-				{% for c in page.checks %}<li>{{ c }}</li>
-				{% endfor %}
-			</ul>
-			<h2>What we can't promise</h2>
-			<p>{{ page.limits }}</p>
-			{% if page.faq %}<h2>Common questions</h2>
-			{% for f in page.faq %}<h3>{{ f.q }}</h3>
+</section>
+{% include breadcrumb.html %}
+
+<section class="body">
+	<div class="narrow">
+		<span class="eyebrow">The question</span>
+		<h2>{{ page.question }}</h2>
+		<hr class="rule">
+		<p>{{ page.intro }}</p>
+		{% if page.alert %}<p class="note">{{ page.alert }}</p>{% endif %}
+	</div>
+</section>
+
+<section class="body" style="padding-top:0">
+	<div class="container">
+		<span class="eyebrow">What's included</span>
+		<h2>What we <em>check</em>.</h2>
+		<hr class="rule">
+		<ul class="included">
+			{% for c in page.checks %}<li>{{ c }}</li>
+			{% endfor %}
+		</ul>
+	</div>
+</section>
+
+<section class="tint">
+	<div class="container">
+		<span class="eyebrow">At a glance</span>
+		<h2>What to <em>expect</em>.</h2>
+		<dl class="facts">
+			<div><dt>You receive</dt><dd>{{ page.receive }}</dd></div>
+			<div><dt>Usual time</dt><dd>{{ page.turnaround }}</dd></div>
+			<div><dt>Cost</dt><dd>A fixed fee, agreed in writing before we start.</dd></div>
+		</dl>
+	</div>
+</section>
+
+{% if page.sample %}
+<section class="navy">
+	<div class="narrow">
+		<span class="eyebrow">Sample report</span>
+		<h2>What a report <em>looks like</em>.</h2>
+		<hr class="rule">
+		<p>The case in it is fictional. It shows the layout and the level of detail you can expect.</p>
+		<div class="actions"><a href="{{ page.sample }}" class="btn btn-line">Read a sample report (PDF)</a></div>
+	</div>
+</section>
+{% endif %}
+
+<section class="body">
+	<div class="narrow">
+		<span class="eyebrow">The limits</span>
+		<h2>What we <em>can't promise</em>.</h2>
+		<hr class="rule">
+		<p class="note">{{ page.limits }}</p>
+	</div>
+</section>
+
+{% if page.faq %}
+<section class="body" style="padding-top:0">
+	<div class="narrow">
+		<span class="eyebrow">Frequently asked</span>
+		<h2>Common <em>questions</em>.</h2>
+		<hr class="rule">
+		{% for f in page.faq %}
+		<details{% if forloop.first %} open{% endif %}>
+			<summary><h3>{{ f.q }}</h3></summary>
 			<p>{{ f.a }}</p>
-			{% endfor %}{% endif %}
-		</div>
-		<aside>
-			<dl>
-				<dt>You receive</dt><dd>{{ page.receive }}</dd>
-				<dt>Usual time</dt><dd>{{ page.turnaround }}</dd>
-				<dt>Cost</dt><dd>A fixed fee, agreed in writing before we start.</dd>
-				{% if page.sample %}<dt>Example</dt><dd><a href="{{ page.sample }}">Read a sample report (PDF)</a>. The case in it is fictional.</dd>{% endif %}
-			</dl>
-			<a class="btn" href="/contact/?service={{ page.title | url_encode }}">Ask about this</a>
-		</aside>
+		</details>
+		{% endfor %}
 	</div>
-</article>
+</section>
+{% endif %}
+
+{% assign others = site.services | where_exp: "s", "s.url != page.url" | sort: "order" %}
+{% assign same = others | where: "group", page.group %}
+{% assign rest = others | where_exp: "s", "s.group != page.group" %}
+{% assign related = same | concat: rest | slice: 0, 3 %}
+{% if related.size > 0 %}
+<section class="tint">
+	<div class="container">
+		<span class="eyebrow">Related services</span>
+		<h2>You may also <em>need</em>.</h2>
+		<div class="grid-3">
+			{% for s in related %}
+			<a href="{{ s.url }}" class="card"><h3>{{ s.title }}</h3><p>{{ s.line }}</p><span class="go" aria-hidden="true">Explore &rarr;</span></a>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+{% endif %}
+{% include cta.html %}

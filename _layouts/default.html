@@ -1,24 +1,40 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" class="no-js">
 <head>
 {% include head.html %}
+<script>document.documentElement.className = '';</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-head">
-	<div class="wrap">
-		<a class="brand" href="/">Greyline Investigations</a>
-		<nav aria-label="Main">
-			<a href="/#services"{% if page.collection == 'services' %} aria-current="true"{% endif %}>Services</a>
-			<a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
-			<a href="/contact/"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
-		</nav>
-	</div>
+<header id="nav">
+	<a href="/" class="nav-logo">Greyline <span>Investigations</span></a>
+	<button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+	<nav aria-label="Main">
+		<ul class="nav-links" id="nav-links">
+			<li><a href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a></li>
+			<li><a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+			<li><a href="/#services"{% if page.collection == 'services' %} aria-current="true"{% endif %}>Services</a></li>
+			<li><a href="/#how">How it works</a></li>
+			<li><a href="/contact/"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a></li>
+			<li><a href="/contact/#inquiry" class="btn">Submit inquiry</a></li>
+		</ul>
+	</nav>
 </header>
 <main id="main">
 {{ content }}
 </main>
 {% include footer.html %}
 {% include cookie-consent.html %}
+<script>
+(function () {
+	var nav = document.getElementById('nav'), toggle = nav.querySelector('.nav-toggle');
+	function set(open) { nav.classList.toggle('nav-open', open); toggle.setAttribute('aria-expanded', open); }
+	toggle.addEventListener('click', function () { set(!nav.classList.contains('nav-open')); });
+	document.getElementById('nav-links').addEventListener('click', function (e) { if (e.target.tagName === 'A') set(false); });
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape' && nav.classList.contains('nav-open')) { set(false); toggle.focus(); }
+	});
+})();
+</script>
 </body>
 </html>

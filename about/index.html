@@ -3,47 +3,74 @@ title: "About"
 description: "Greyline Investigations is a small UK-registered firm based in Manchester. See who leads the work and what we refuse to do."
 ---
 {% assign p = site.data.principal %}
-<div class="wrap page">
-	<h1>A small firm with a name on every report.</h1>
-	<p class="lead">{{ site.company.legal_name }} is registered in England and Wales and based in Manchester. We work for private clients and businesses, in the UK and in Nigeria.</p>
-</div>
+<section class="page-hero">
+	<div class="container">
+		<span class="eyebrow">About Greyline &middot; Company no. {{ site.company.company_number }}</span>
+		<h1>A small firm with <em>a name on every report.</em></h1>
+		<p>{{ site.company.legal_name }} is registered in England and Wales and based in Manchester. We work for private clients and businesses, in the UK and in Nigeria.</p>
+	</div>
+</section>
+{% include breadcrumb.html %}
 
-<section class="wrap split">
-	<h2>Who leads the work</h2>
-	<div>
-		<h3>{{ p.name }}</h3>
-		<p>{{ p.title }}. Reviews and signs off every report before it reaches you.</p>
-		<ul class="checks">
-			{% for c in p.credentials %}<li>{{ c }}</li>
-			{% endfor %}
-		</ul>
+<section>
+	<div class="narrow">
+		<span class="eyebrow">Who leads the work</span>
+		<h2>Named <em>and accountable</em>.</h2>
+		<hr class="rule">
+		<div class="principal">
+			<div class="monogram" aria-hidden="true">EO</div>
+			<div>
+				<h3>{{ p.name }}</h3>
+				<span class="eyebrow">{{ p.title }}</span>
+				<p>Reviews and signs off every report before it reaches you.</p>
+				<ul>
+					{% for c in p.credentials %}<li>{{ c }}</li>
+					{% endfor %}
+				</ul>
+			</div>
+		</div>
 	</div>
 </section>
 
-<section class="wrap split">
-	<h2>Our work in Nigeria</h2>
-	<div>
+<section class="tint">
+	<div class="narrow body">
+		<span class="eyebrow">Our work in Nigeria</span>
+		<h2>UK registered, with <em>partners in Nigeria</em>.</h2>
+		<hr class="rule">
 		<p>Site visits and local record checks are carried out by vetted partners in Nigeria, under written confidentiality agreements. The lead investigator stays in the UK and is accountable to you for the result.</p>
 	</div>
 </section>
 
-<section class="wrap split">
-	<h2>What we refuse to do</h2>
-	<ul class="checks">
-		<li>Hack accounts or intercept private messages.</li>
-		<li>Pretend to be someone else to get information.</li>
-		<li>Pay for unlawfully obtained data.</li>
-		<li>Inflate a finding to justify a fee.</li>
-		<li>Take work that would mislead a court, regulator or tribunal.</li>
-		<li>Discuss cases publicly, or confirm to anyone that you are a client.</li>
-	</ul>
-</section>
-
-<section class="wrap split">
-	<h2>Company details</h2>
-	<div>
-		<p>{{ site.company.legal_name }}, company no. {{ site.company.company_number }}<br>Registered office: {{ site.company.registered_office }}<br>ICO registration no. {{ site.company.ico_number }} (<a href="https://ico.org.uk/ESDWebPages/Entry/{{ site.company.ico_number }}" rel="noopener">check it on the ICO register</a>)</p>
-		<p>We handle personal data under UK GDPR and the Data Protection Act 2018. The <a href="/privacy-policy/">privacy policy</a> explains what we keep and for how long.</p>
-		<p><a class="btn" href="/contact/">Contact us</a></p>
+<section class="navy">
+	<div class="narrow">
+		<span class="eyebrow">What we will not do</span>
+		<h2>The work we <em>refuse</em>.</h2>
+		<hr class="rule">
+		<ul class="refusals">
+			<li>We don't hack accounts or intercept private messages.</li>
+			<li>We don't pretend to be someone else to get information.</li>
+			<li>We don't pay for unlawfully obtained data.</li>
+			<li>We don't inflate a finding to justify a fee.</li>
+			<li>We don't take work that would mislead a court, regulator or tribunal.</li>
+			<li>We don't discuss cases publicly, or confirm to anyone that you are a client.</li>
+		</ul>
 	</div>
 </section>
+
+<section class="tint">
+	<div class="container registration">
+		<div>
+			<h2>Company registration</h2>
+			<p>{{ site.company.legal_name }}<span>Registered in England and Wales, no. {{ site.company.company_number }}</span><span>Registered office: {{ site.company.registered_office }}</span></p>
+		</div>
+		<div>
+			<h2>Data protection</h2>
+			<p>ICO registration no. {{ site.company.ico_number }}<span><a href="https://ico.org.uk/ESDWebPages/Entry/{{ site.company.ico_number }}" rel="noopener">Check it on the ICO register</a></span><span>We handle personal data under UK GDPR and the Data Protection Act 2018. The <a href="/privacy-policy/">privacy policy</a> explains what we keep and for how long.</span></p>
+		</div>
+		<div>
+			<h2>Direct contact</h2>
+			<p><a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a><span>We reply within 24 hours</span></p>
+		</div>
+	</div>
+</section>
+{% include cta.html %}

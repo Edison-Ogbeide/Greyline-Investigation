@@ -15,9 +15,12 @@ company:
   ga_id: "G-DJ4GE5YL09"
 
 groups:
-  - "For you and your family"
-  - "For your business"
-  - "Property and evidence"
+  - name: "For you and your family"
+    line: "Checks on a relationship, on your own exposure online, or on who is behind threats."
+  - name: "For your business"
+    line: "Checks on a company or a candidate before you sign or hire."
+  - name: "Property and evidence"
+    line: "Independent checks on a site in Nigeria, or on a document, photo or recording."
 
 # Jekyll skips dotfiles unless told otherwise.
 include:

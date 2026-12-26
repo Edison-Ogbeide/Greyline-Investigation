@@ -1,8 +1,16 @@
 ---
 layout: default
 ---
-<article class="wrap page legal">
-	<h1>{{ page.title }}</h1>
-	{% if page.last_reviewed %}<p class="muted">Last updated {{ page.last_reviewed | date: "%-d %B %Y" }}</p>{% endif %}
-	{{ content }}
-</article>
+<section class="page-hero">
+	<div class="container">
+		<span class="eyebrow">Legal</span>
+		<h1>{{ page.title }}</h1>
+		{% if page.last_reviewed %}<p>Last updated {{ page.last_reviewed | date: "%-d %B %Y" }}</p>{% endif %}
+	</div>
+</section>
+{% include breadcrumb.html %}
+<section>
+	<div class="narrow legal">
+		{{ content }}
+	</div>
+</section>

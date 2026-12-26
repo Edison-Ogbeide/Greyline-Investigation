@@ -2,53 +2,99 @@
 title: "Greyline Investigations | Background checks, fraud checks and site verification"
 ---
 <section class="hero">
-	<div class="wrap">
-		<div>
-			<h1>Know who and what you're dealing with.</h1>
-			<p class="lead">We check people, companies, documents and property for private clients and businesses. You get a written report that shows where every finding came from.</p>
-			<p class="hero-act"><a class="btn" href="/contact/">Tell us what's happening</a> <a href="tel:{{ site.company.phone | remove: ' ' }}">or call {{ site.company.phone }}</a></p>
+	<div>
+		<span class="eyebrow">Background checks &middot; Fraud checks &middot; Site verification</span>
+		<h1>Know who and what <em>you're dealing with.</em></h1>
+		<p class="subhead">We check people, companies, documents and property for private clients and businesses.</p>
+		<p class="sub">You get a written report that shows where every finding came from.</p>
+		<div class="actions">
+			<a href="/contact/#inquiry" class="btn">Submit inquiry</a>
+			<a href="#services" class="btn btn-line">View services</a>
 		</div>
-		<img src="/images/sprig.png" width="215" height="385" alt="">
 	</div>
 </section>
 
-<section class="wrap services" id="services">
-	<h2>What do you need to find out?</h2>
-	{% for g in site.groups %}
-	{% assign list = site.services | where: "group", g | sort: "order" %}
-	{% if list.size > 0 %}
-	<div class="group">
-		<h3>{{ g }}</h3>
-		<ul>
-			{% for s in list %}
-			<li><a href="{{ s.url }}">
-				<span class="q">{{ s.question }}</span>
-				<span class="n"><strong>{{ s.title }}</strong> {{ s.line }}</span>
-			</a></li>
+<section class="trust-strip"><p>If we find nothing wrong, the report says so.</p></section>
+
+<section>
+	<div class="container">
+		<div class="section-head">
+			<span class="eyebrow">Start here</span>
+			<h2>I need help <em>with&hellip;</em></h2>
+			<hr class="rule">
+		</div>
+		<div class="grid-3">
+			{% for g in site.groups %}
+			{% assign list = site.services | where: "group", g.name | sort: "order" %}
+			{% if list.size > 0 %}
+			<div class="card">
+				<h3>{{ g.name }}</h3>
+				<p>{{ g.line }}</p>
+				<ul>
+					{% for s in list %}<li><a href="{{ s.url }}">{{ s.title }} &rarr;</a></li>
+					{% endfor %}
+				</ul>
+			</div>
+			{% endif %}
 			{% endfor %}
-		</ul>
+		</div>
 	</div>
-	{% endif %}
-	{% endfor %}
 </section>
 
-<section class="how" id="how">
-	<div class="wrap">
-		<h2>How it works</h2>
-		<ol>
-			<li><h3>You write or call</h3><p>A short outline is enough. Leave out names and evidence for now.</p></li>
-			<li><h3>We talk it through</h3><p>We reply within 24 hours, arrange a confidential call and tell you whether we can help.</p></li>
-			<li><h3>You get a fixed fee</h3><p>The scope, the timescale and the price, in writing. Nothing starts until you sign.</p></li>
-			<li><h3>You get your report</h3><p>What we found, where we found it, and what we could not confirm.</p></li>
+<section class="tint" id="services">
+	<div class="container">
+		<div class="section-head">
+			<span class="eyebrow">Services</span>
+			<h2>What do you need to <em>find out?</em></h2>
+			<hr class="rule">
+		</div>
+		<div class="grid-4">
+			{% assign services = site.services | sort: "order" %}
+			{% for s in services %}
+			<a href="{{ s.url }}" class="card">
+				<span class="num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
+				<h3>{{ s.title }}</h3>
+				<p>{{ s.question }}</p>
+				<span class="go" aria-hidden="true">Explore &rarr;</span>
+			</a>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+
+<section id="how">
+	<div class="container">
+		<div class="section-head">
+			<span class="eyebrow">How it works</span>
+			<h2>A clear path <em>to begin</em>.</h2>
+			<hr class="rule">
+		</div>
+		<ol class="steps">
+			<li><span class="eyebrow">Step 01</span><h3>You write <em>or call</em></h3><p>A short outline is enough. Leave out names and evidence for now.</p></li>
+			<li><span class="eyebrow">Step 02</span><h3>We talk <em>it through</em></h3><p>We reply within 24 hours, arrange a confidential call and tell you whether we can help.</p></li>
+			<li><span class="eyebrow">Step 03</span><h3>You get <em>a fixed fee</em></h3><p>The scope, the timescale and the price, in writing. Nothing starts until you sign.</p></li>
+			<li><span class="eyebrow">Step 04</span><h3>You get <em>your report</em></h3><p>What we found, where we found it, and what we could not confirm.</p></li>
 		</ol>
 	</div>
 </section>
 
-<section class="wrap split">
-	<h2>Discreet and lawful</h2>
-	<div>
-		<p>We work from public information, records we can lawfully obtain, and material you have the right to share with us. We don't hack accounts, intercept messages or pretend to be someone else to get information.</p>
-		<p>If we find nothing wrong, the report says so.</p>
-		<p><a href="/about/">Who we are and what we refuse to do</a></p>
+<section class="tint">
+	<div class="container">
+		<div class="section-head">
+			<span class="eyebrow">How we work</span>
+			<h2>Discreet <em>and lawful</em>.</h2>
+			<hr class="rule">
+		</div>
+		<table class="compare">
+			<thead><tr><td></td><th scope="col">What we do</th><th scope="col">What we refuse to do</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Information</th><td data-l="We do">Use public information, records we can lawfully obtain, and material you have the right to share</td><td data-l="We refuse to">Hack accounts, intercept messages or pay for unlawfully obtained data</td></tr>
+				<tr><th scope="row">Approach</th><td data-l="We do">Put the scope, timescale and price in writing before work starts</td><td data-l="We refuse to">Pretend to be someone else to get information</td></tr>
+				<tr><th scope="row">Findings</th><td data-l="We do">Say what we found, where we found it and what we could not confirm</td><td data-l="We refuse to">Inflate a finding to justify a fee</td></tr>
+				<tr><th scope="row">Your privacy</th><td data-l="We do">Agree confidentiality before you share details</td><td data-l="We refuse to">Discuss cases publicly, or confirm to anyone that you are a client</td></tr>
+			</tbody>
+		</table>
+		<p class="more"><a href="/about/" class="text-link">Who we are &rarr;</a></p>
 	</div>
 </section>
+{% include cta.html %}
