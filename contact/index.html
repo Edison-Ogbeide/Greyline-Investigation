@@ -20,11 +20,24 @@ description: "Contact Greyline Investigations in confidence. Send a short outlin
 			<label for="full-name">Your name</label>
 			<input id="full-name" name="full-name" autocomplete="name" required>
 
-			<label for="email">Email</label>
+			<label for="email">Email <span id="email-optional" hidden>(optional)</span></label>
 			<input type="email" id="email" name="email" autocomplete="email" required>
 
-			<label for="phone">Phone <span>(optional)</span></label>
+			<label for="phone">Phone <span id="phone-optional">(optional)</span></label>
 			<input type="tel" id="phone" name="phone" autocomplete="tel">
+
+			<label for="safe-contact">How is it safe for us to reply?</label>
+			<p class="hint" id="safe-hint">Choose something nobody else can read or answer.</p>
+			<select id="safe-contact" name="safe-contact" aria-describedby="safe-hint" required>
+				<option value="">Choose one</option>
+				<option>Email only</option>
+				<option>Phone only</option>
+				<option>Email or phone</option>
+			</select>
+
+			<label for="contact-avoid">Anything we should avoid? <span>(optional)</span></label>
+			<p class="hint" id="avoid-hint">For example, don't leave a voicemail, or only call before 5pm.</p>
+			<input id="contact-avoid" name="contact-avoid" aria-describedby="avoid-hint">
 
 			<label for="service">What do you need?</label>
 			<select id="service" name="inquiry-type">
@@ -43,7 +56,7 @@ description: "Contact Greyline Investigations in confidence. Send a short outlin
 		</form>
 		<div id="form-done" tabindex="-1" hidden>
 			<h2>Message sent.</h2>
-			<p>We will reply within 24 hours, by email unless you gave a phone number.</p>
+			<p>We will reply within 24 hours, in the way you told us is safe.</p>
 		</div>
 	</div>
 </div>
@@ -53,6 +66,18 @@ description: "Contact Greyline Investigations in confidence. Send a short outlin
 	var error = document.getElementById('form-error'), done = document.getElementById('form-done');
 	var wanted = new URLSearchParams(location.search).get('service');
 	Array.prototype.forEach.call(form.elements.service.options, function (o) { if (o.value === wanted) o.selected = true; });
+
+	// "Phone only" needs a number and makes email optional.
+	var safe = form.elements['safe-contact'];
+	function sync() {
+		var phoneOnly = safe.value === 'Phone only';
+		form.elements.phone.required = phoneOnly;
+		form.elements.email.required = !phoneOnly;
+		document.getElementById('phone-optional').hidden = phoneOnly;
+		document.getElementById('email-optional').hidden = !phoneOnly;
+	}
+	safe.addEventListener('change', sync);
+	sync();
 
 	form.addEventListener('submit', function (e) {
 		e.preventDefault();

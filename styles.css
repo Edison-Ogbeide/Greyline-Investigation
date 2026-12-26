@@ -24,7 +24,8 @@ p, ul, ol, dl { margin: 0 0 1.25rem; }
 p, li { max-width: 38em; text-wrap: pretty; }
 a { color: inherit; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: 3px; }
-:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.site-head :focus-visible, .hero :focus-visible, .site-foot :focus-visible, #cookie-banner :focus-visible { outline-color: var(--orange); }
 .lead { font-size: clamp(1.2rem, 2.2vw, 1.4rem); line-height: 1.5; max-width: 32em; }
 .muted { color: var(--muted); }
 
@@ -100,6 +101,7 @@ aside dd { margin: 0 0 1.1rem; }
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 7vw, 6rem); align-items: start; }
 form label { display: block; font-weight: 500; margin-bottom: .35rem; }
 form label span { font-weight: 400; }
+.hint { margin: -.15rem 0 .5rem; font-size: 1rem; color: var(--muted); }
 input, select, textarea { width: 100%; margin-bottom: 1.35rem; padding: .7rem .8rem; border: 1px solid #77716e; border-radius: 0; background: #fff; color: var(--ink); font: inherit; }
 textarea { resize: vertical; display: block; }
 .tick { display: flex; gap: .7rem; align-items: baseline; margin-bottom: 1.5rem; }
