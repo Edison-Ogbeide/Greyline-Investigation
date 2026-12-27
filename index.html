@@ -8,15 +8,15 @@ title: "Greyline Investigations | Background checks, fraud checks and site verif
 		<p class="subhead">We check people, companies, documents and property for private clients and businesses.</p>
 		<p class="sub">You get a written report that shows where every finding came from.</p>
 		<div class="actions">
-			<a href="/contact/#inquiry" class="btn">Submit inquiry</a>
-			<a href="#services" class="btn btn-line">View services</a>
+			<a href="/submit-inquiry/" class="btn">Submit inquiry</a>
+			<a href="/services/" class="btn btn-line">View services</a>
 		</div>
 	</div>
 </section>
 
 <section class="trust-strip"><p>If we find nothing wrong, the report says so.</p></section>
 
-<section>
+<section id="services">
 	<div class="container">
 		<div class="section-head">
 			<span class="eyebrow">Start here</span>
@@ -38,63 +38,22 @@ title: "Greyline Investigations | Background checks, fraud checks and site verif
 			{% endif %}
 			{% endfor %}
 		</div>
+		<p class="more"><a href="/services/" class="text-link">All services &rarr;</a></p>
 	</div>
 </section>
 
-<section class="tint" id="services">
+<section class="tint" id="how">
 	<div class="container">
 		<div class="section-head">
-			<span class="eyebrow">Services</span>
-			<h2>What do you need to <em>find out?</em></h2>
+			<span class="eyebrow">Before you decide</span>
+			<h2>See how we <em>work</em>.</h2>
 			<hr class="rule">
 		</div>
-		<div class="grid-4">
-			{% assign services = site.services | sort: "order" %}
-			{% for s in services %}
-			<a href="{{ s.url }}" class="card">
-				<span class="num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
-				<h3>{{ s.title }}</h3>
-				<p>{{ s.question }}</p>
-				<span class="go" aria-hidden="true">Explore &rarr;</span>
-			</a>
-			{% endfor %}
+		<div class="grid-3">
+			<a href="/how-it-works/" class="card"><h3>How it works</h3><p>A confidential call, a fixed fee in writing, then the work. Nothing starts until you sign.</p><span class="go" aria-hidden="true">See the steps &rarr;</span></a>
+			<a href="/methodology/" class="card"><h3>Methodology</h3><p>How we grade sources, separate fact from opinion and test what we find.</p><span class="go" aria-hidden="true">Read the method &rarr;</span></a>
+			<a href="/about/" class="card"><h3>About Greyline</h3><p>Why the firm was founded, who is accountable, and the work we refuse.</p><span class="go" aria-hidden="true">About us &rarr;</span></a>
 		</div>
-	</div>
-</section>
-
-<section id="how">
-	<div class="container">
-		<div class="section-head">
-			<span class="eyebrow">How it works</span>
-			<h2>A clear path <em>to begin</em>.</h2>
-			<hr class="rule">
-		</div>
-		<ol class="steps">
-			<li><span class="eyebrow">Step 01</span><h3>You write <em>or call</em></h3><p>A short outline is enough. Leave out names and evidence for now.</p></li>
-			<li><span class="eyebrow">Step 02</span><h3>We talk <em>it through</em></h3><p>We reply within 24 hours, arrange a confidential call and tell you whether we can help.</p></li>
-			<li><span class="eyebrow">Step 03</span><h3>You get <em>a fixed fee</em></h3><p>The scope, the timescale and the price, in writing. Nothing starts until you sign.</p></li>
-			<li><span class="eyebrow">Step 04</span><h3>You get <em>your report</em></h3><p>What we found, where we found it, and what we could not confirm.</p></li>
-		</ol>
-	</div>
-</section>
-
-<section class="tint">
-	<div class="container">
-		<div class="section-head">
-			<span class="eyebrow">How we work</span>
-			<h2>Discreet <em>and lawful</em>.</h2>
-			<hr class="rule">
-		</div>
-		<table class="compare">
-			<thead><tr><td></td><th scope="col">What we do</th><th scope="col">What we refuse to do</th></tr></thead>
-			<tbody>
-				<tr><th scope="row">Information</th><td data-l="We do">Use public information, records we can lawfully obtain, and material you have the right to share</td><td data-l="We refuse to">Hack accounts, intercept messages or pay for unlawfully obtained data</td></tr>
-				<tr><th scope="row">Approach</th><td data-l="We do">Put the scope, timescale and price in writing before work starts</td><td data-l="We refuse to">Pretend to be someone else to get information</td></tr>
-				<tr><th scope="row">Findings</th><td data-l="We do">Say what we found, where we found it and what we could not confirm</td><td data-l="We refuse to">Inflate a finding to justify a fee</td></tr>
-				<tr><th scope="row">Your privacy</th><td data-l="We do">Agree confidentiality before you share details</td><td data-l="We refuse to">Discuss cases publicly, or confirm to anyone that you are a client</td></tr>
-			</tbody>
-		</table>
-		<p class="more"><a href="/about/" class="text-link">Who we are &rarr;</a></p>
 	</div>
 </section>
 {% include cta.html %}

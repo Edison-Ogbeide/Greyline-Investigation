@@ -4,7 +4,7 @@
 		<h2>Tell us what's <em>happening</em>.</h2>
 		<p>A few lines are enough. We reply within 24 hours, and contacting us doesn't commit you to anything.</p>
 		<div class="actions">
-			<a href="/contact/{% if page.collection == 'services' %}?service={{ page.title | url_encode }}{% endif %}#inquiry" class="btn">Submit inquiry</a>
+			<a href="/submit-inquiry/{% if page.collection == 'services' %}?service={{ page.title | url_encode }}{% endif %}" class="btn">Submit inquiry</a>
 			<a href="tel:{{ site.company.phone | remove: ' ' }}" class="btn btn-line">Call {{ site.company.phone }}</a>
 		</div>
 	</div>

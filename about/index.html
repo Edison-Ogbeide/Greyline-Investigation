@@ -1,58 +1,69 @@
 ---
 title: "About"
-description: "Greyline Investigations is a small UK-registered firm based in Manchester. See who leads the work and what we refuse to do."
+description: "Greyline Investigations is a small UK-registered private intelligence firm based in Manchester. See why it was founded, how it is led and the work it refuses."
 ---
-{% assign p = site.data.principal %}
 <section class="page-hero">
 	<div class="container">
 		<span class="eyebrow">About Greyline &middot; Company no. {{ site.company.company_number }}</span>
-		<h1>A small firm with <em>a name on every report.</em></h1>
-		<p>{{ site.company.legal_name }} is registered in England and Wales and based in Manchester. We work for private clients and businesses, in the UK and in Nigeria.</p>
+		<h1>A small firm, <em>personally accountable.</em></h1>
+		<p>{{ site.company.legal_name }} is a UK-registered private intelligence firm based in Manchester. We work with individuals and businesses on matters that call for discretion, evidence, or both.</p>
 	</div>
 </section>
 {% include breadcrumb.html %}
 
 <section>
-	<div class="narrow">
-		<span class="eyebrow">Who leads the work</span>
-		<h2>Named <em>and accountable</em>.</h2>
+	<div class="narrow body">
+		<span class="eyebrow">Why Greyline</span>
+		<h2>Why <em>Greyline?</em></h2>
 		<hr class="rule">
-		<div class="principal">
-			<div class="monogram" aria-hidden="true">EO</div>
-			<div>
-				<h3>{{ p.name }}</h3>
-				<span class="eyebrow">{{ p.title }}</span>
-				<p>Reviews and signs off every report before it reaches you.</p>
-				<ul>
-					{% for c in p.credentials %}<li>{{ c }}</li>
-					{% endfor %}
-				</ul>
-			</div>
-		</div>
+		<p>Too much private intelligence work still runs on informal notes and findings that were never built to survive scrutiny. Greyline was founded to close that gap.</p>
+		<p>Every engagement is led personally. Every finding is sourced and documented. Our methods are published, so you can see how we work before you instruct us. The result is a report you can act on, and explain to someone else, when it matters most.</p>
+		<p><a href="/methodology/" class="text-link">Read our methodology &rarr;</a></p>
 	</div>
 </section>
 
 <section class="tint">
-	<div class="narrow body">
-		<span class="eyebrow">Our work in Nigeria</span>
-		<h2>UK registered, with <em>partners in Nigeria</em>.</h2>
-		<hr class="rule">
-		<p>Site visits and local record checks are carried out by vetted partners in Nigeria, under written confidentiality agreements. The lead investigator stays in the UK and is accountable to you for the result.</p>
+	<div class="container">
+		<div class="section-head">
+			<span class="eyebrow">Who leads the work</span>
+			<h2>One lead investigator, <em>start to finish</em>.</h2>
+			<hr class="rule">
+			<p>The lead investigator is accountable to you for the whole engagement, and reviews and signs off every report before it reaches you.</p>
+		</div>
+		<h3 class="list-title">Qualifications held</h3>
+		<ul class="included">
+			<li>MSc Cybersecurity, Liverpool John Moores University</li>
+			<li>BSc, Babcock University</li>
+			<li>Microsoft Certified: Cloud and AI Security Engineer Associate</li>
+			<li>TryHackMe Security Engineer</li>
+		</ul>
 	</div>
 </section>
 
-<section class="navy">
+<section>
+	<div class="narrow body">
+		<span class="eyebrow">UK and Nigeria</span>
+		<h2>UK registered, with <em>in-country partners</em>.</h2>
+		<hr class="rule">
+		<p>{{ site.company.legal_name }} is registered in England and Wales and governed by UK law. For work that has to be done in Nigeria, such as company registration checks and site visits, we use vetted partners under written confidentiality agreements.</p>
+		<p>The lead investigator on any cross-border engagement stays in the UK and is personally accountable to you for the integrity of the work done there.</p>
+	</div>
+</section>
+
+<section class="navy" id="refuse">
 	<div class="narrow">
 		<span class="eyebrow">What we will not do</span>
-		<h2>The work we <em>refuse</em>.</h2>
+		<h2>The work we refuse <em>defines the work we accept.</em></h2>
 		<hr class="rule">
+		<p>Most firms have a list of things they will not do. Few publish it. We publish ours because the boundary protects the client, the subject and the firm.</p>
 		<ul class="refusals">
-			<li>We don't hack accounts or intercept private messages.</li>
-			<li>We don't pretend to be someone else to get information.</li>
-			<li>We don't pay for unlawfully obtained data.</li>
-			<li>We don't inflate a finding to justify a fee.</li>
-			<li>We don't take work that would mislead a court, regulator or tribunal.</li>
-			<li>We don't discuss cases publicly, or confirm to anyone that you are a client.</li>
+			<li><strong>We do not hack accounts or intercept private communications.</strong> We work from publicly available information, lawfully obtained records, and material you have the right to share.</li>
+			<li><strong>We do not impersonate people to extract information.</strong> Pretexting and false identities are not part of how we work.</li>
+			<li><strong>We do not pay for unlawfully obtained data.</strong> That holds even where a client offers to pay for it separately.</li>
+			<li><strong>We do not take instructions for immigration enforcement.</strong> If a check relates to a visa, we work for the sponsor only.</li>
+			<li><strong>We do not inflate findings to justify a fee.</strong> A clean finding is reported as a clean finding.</li>
+			<li><strong>We do not take work that requires misleading a court, regulator or tribunal.</strong></li>
+			<li><strong>We do not discuss live or past cases publicly.</strong> We do not confirm or deny to anyone that you are a client.</li>
 		</ul>
 	</div>
 </section>
@@ -64,12 +75,12 @@ description: "Greyline Investigations is a small UK-registered firm based in Man
 			<p>{{ site.company.legal_name }}<span>Registered in England and Wales, no. {{ site.company.company_number }}</span><span>Registered office: {{ site.company.registered_office }}</span></p>
 		</div>
 		<div>
-			<h2>Data protection</h2>
-			<p>ICO registration no. {{ site.company.ico_number }}<span><a href="https://ico.org.uk/ESDWebPages/Entry/{{ site.company.ico_number }}" rel="noopener">Check it on the ICO register</a></span><span>We handle personal data under UK GDPR and the Data Protection Act 2018. The <a href="/privacy-policy/">privacy policy</a> explains what we keep and for how long.</span></p>
+			<h2>Standards</h2>
+			<p>UK GDPR and Data Protection Act 2018<span>ICO registration no. {{ site.company.ico_number }}. <a href="https://ico.org.uk/ESDWebPages/Entry/{{ site.company.ico_number }}" rel="noopener">Check it on the ICO register</a></span><span>Digital evidence is handled in line with the ACPO principles. The <a href="/privacy-policy/">privacy policy</a> explains what we keep and for how long.</span></p>
 		</div>
 		<div>
 			<h2>Direct contact</h2>
-			<p><a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a><span>We reply within 24 hours</span></p>
+			<p><a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a><span>We reply within 24 hours</span><span><a href="/contact/">All contact details</a></span></p>
 		</div>
 	</div>
 </section>

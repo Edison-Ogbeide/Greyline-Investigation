@@ -232,118 +232,113 @@
   status = 301
 
 [[redirects]]
-  from = "/submit-inquiry"
-  to = "/contact/"
-  status = 301
-
-[[redirects]]
   from = "/contact.html"
   to = "/contact/"
   status = 301
 
 [[redirects]]
   from = "/inquiry"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/inquiry.html"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/start"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/start.html"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/checkout"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/checkout.html"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/cart"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/cart.html"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/order"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/order.html"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/intake"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/intake.html"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/received"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/received.html"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/thank-you"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/thank-you.html"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/order/*"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/intake/*"
-  to = "/contact/"
+  to = "/submit-inquiry/"
   status = 301
 
 [[redirects]]
   from = "/engagement"
-  to = "/#how"
+  to = "/how-it-works/"
   status = 301
 
 [[redirects]]
   from = "/pricing"
-  to = "/#how"
+  to = "/how-it-works/"
   status = 301
 
 [[redirects]]
   from = "/pricing.html"
-  to = "/#how"
+  to = "/how-it-works/"
   status = 301
 
 [[redirects]]
@@ -363,7 +358,7 @@
 
 [[redirects]]
   from = "/method/*"
-  to = "/about/"
+  to = "/methodology/"
   status = 301
 
 [[redirects]]
@@ -388,127 +383,127 @@
 
 [[redirects]]
   from = "/greyline-continuous-intelligence"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/greyline-continuous-intelligence.html"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/osint-digital-intelligence"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/osint-digital-intelligence.html"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/cybersecurity"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/cybersecurity.html"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/fraud-financial-investigations"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/fraud-financial-investigations.html"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/litigation-legal-support"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/litigation-legal-support.html"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/relationship-intelligence"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/relationship-intelligence.html"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/services.html"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/case-studies.html"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/insights.html"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/sitemap"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/services/*"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/products/*"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/capabilities/*"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/training/*"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/research/*"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/insights/*"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/case-studies/*"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/locations/*"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
   from = "/monitoring-retainer/*"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
@@ -518,7 +513,7 @@
 
 [[redirects]]
   from = "/media/shield/*"
-  to = "/#services"
+  to = "/services/"
   status = 301
 
 [[redirects]]
