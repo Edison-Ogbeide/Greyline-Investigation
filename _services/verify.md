@@ -20,4 +20,10 @@ sample: "/media/verify/specimen-report.pdf"
 faq:
   - q: "Can you visit before each payment?"
     a: "Yes. Many builds are paid for in stages, and a visit can confirm that a stage is finished before you release the money."
+  - q: "How do I know they went to the right place?"
+    a: "Every photo and video carries its date, time and GPS location. We compare those with the location you gave us before the report goes to you."
+  - q: "Will the builder or seller know about the visit?"
+    a: "We agree that with you first. We don't enter private land or buildings without permission, so some visits have to be arranged with whoever is on site."
+  - q: "Can you confirm who owns the land?"
+    a: "No. A site visit shows what is there and who is using it. Ownership needs a title search by a Nigerian lawyer. We recommend one before you pay."
 ---

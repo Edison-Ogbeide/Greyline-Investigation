@@ -16,6 +16,7 @@ checks:
 receive: "A written report on the company and its key people, with a clear view of the risk."
 turnaround: "3 to 5 working days once the scope is agreed."
 limits: "We rely on public and lawfully obtained records, and these are thinner in some countries. We don't audit accounts or give financial or legal advice."
+sample: "/media/due-diligence/sample-report.pdf"
 faq:
   - q: "Will the company know?"
     a: "No. We don't contact the company or the people in it unless you ask us to."
