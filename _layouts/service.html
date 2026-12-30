@@ -32,13 +32,29 @@ layout: default
 	</div>
 </section>
 
+{% if page.options %}
+<section class="body" style="padding-top:0">
+	<div class="container">
+		<span class="eyebrow">Options</span>
+		<h2>Two ways to <em>use it</em>.</h2>
+		<table class="compare options">
+			<thead><tr><th scope="col">Option</th><th scope="col">Best for</th><th scope="col">What you get</th></tr></thead>
+			<tbody>
+				{% for o in page.options %}<tr><th scope="row">{{ o.name }}</th><td data-l="Best for">{{ o.best }}</td><td data-l="What you get">{{ o.get }}</td></tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</section>
+{% endif %}
+
 <section class="tint">
 	<div class="container">
 		<span class="eyebrow">At a glance</span>
 		<h2>What to <em>expect</em>.</h2>
 		<dl class="facts">
-			<div><dt>You receive</dt><dd>{{ page.receive }}</dd></div>
-			<div><dt>Usual time</dt><dd>{{ page.turnaround }}</dd></div>
+			{% if page.receive %}<div><dt>You receive</dt><dd>{{ page.receive }}</dd></div>{% endif %}
+			<div><dt>{{ page.time_label | default: "Usual time" }}</dt><dd>{{ page.turnaround }}</dd></div>
 			<div><dt>Cost</dt><dd>A fixed fee, agreed in writing before we start.</dd></div>
 		</dl>
 		{% unless page.group == "For your business" %}<p class="facts-note">If you are an individual signing from home or online, you usually have 14 days to cancel. The usual time above applies if you ask us in writing to start before those 14 days are up. <a href="/how-it-works/#cancel" class="plain-link">How cancelling works</a></p>{% endunless %}
@@ -86,13 +102,14 @@ layout: default
 {% assign same = others | where: "group", page.group %}
 {% assign rest = others | where_exp: "s", "s.group != page.group" %}
 {% assign related = same | concat: rest | slice: 0, 3 %}
+{% if page.related %}{% assign related = page.related %}{% endif %}
 {% if related.size > 0 %}
 <section class="tint">
 	<div class="container">
 		<span class="eyebrow">Related services</span>
 		<h2>You may also <em>need</em>.</h2>
 		<div class="grid-3">
-			{% for s in related %}
+			{% for r in related %}{% if page.related %}{% assign s = site.services | where: "slug", r | first %}{% else %}{% assign s = r %}{% endif %}
 			<a href="{{ s.url }}" class="card"><h3>{{ s.title }}</h3><p>{{ s.line }}</p><span class="go" aria-hidden="true">Explore &rarr;</span></a>
 			{% endfor %}
 		</div>

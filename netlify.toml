@@ -142,38 +142,43 @@
   status = 301
 
 [[redirects]]
+  from = "/services/counterparty-intelligence-report"
+  to = "/services/business-supplier-due-diligence/"
+  status = 301
+
+[[redirects]]
   from = "/corporate-intelligence"
-  to = "/services/counterparty-intelligence-report/"
+  to = "/services/business-supplier-due-diligence/"
   status = 301
 
 [[redirects]]
   from = "/corporate-intelligence.html"
-  to = "/services/counterparty-intelligence-report/"
+  to = "/services/business-supplier-due-diligence/"
   status = 301
 
 [[redirects]]
   from = "/services/corporate-intelligence"
-  to = "/services/counterparty-intelligence-report/"
+  to = "/services/business-supplier-due-diligence/"
   status = 301
 
 [[redirects]]
   from = "/services/corporate-intelligence.html"
-  to = "/services/counterparty-intelligence-report/"
+  to = "/services/business-supplier-due-diligence/"
   status = 301
 
 [[redirects]]
   from = "/services/vendor-intelligence-report"
-  to = "/services/counterparty-intelligence-report/"
+  to = "/services/business-supplier-due-diligence/"
   status = 301
 
 [[redirects]]
   from = "/services/ma-integrity-intelligence"
-  to = "/services/counterparty-intelligence-report/"
+  to = "/services/business-supplier-due-diligence/"
   status = 301
 
 [[redirects]]
   from = "/capabilities/corporate-intelligence/*"
-  to = "/services/counterparty-intelligence-report/"
+  to = "/services/business-supplier-due-diligence/"
   status = 301
 
 [[redirects]]

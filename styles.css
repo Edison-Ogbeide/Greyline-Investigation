@@ -133,6 +133,7 @@ a.card:hover { border-color: var(--accent); transform: translateY(-4px); box-sha
 .compare tbody th { background: var(--ice); font-weight: 600; }
 .compare td:nth-child(2) { font-weight: 500; }
 .compare td:nth-child(3) { color: var(--ink-muted); }
+.options td:nth-child(n) { font-weight: 400; color: var(--text-2); }
 
 /* Service pages */
 .body p, .body .lead { font-size: 1.05rem; }
@@ -155,6 +156,7 @@ a.card:hover { border-color: var(--accent); transform: translateY(-4px); box-sha
 .note { padding: 1.1rem 1.25rem; background: var(--ice); border-left: 3px solid var(--accent); font-size: .95rem; line-height: 1.65; color: var(--ink); }
 .tint .note { background: var(--white); }
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.facts:has(> :nth-child(2):last-child) { grid-template-columns: 1fr 1fr; }
 .facts > div { padding: 1.5rem; background: var(--white); border-top: 3px solid var(--accent); }
 .facts dt { margin-bottom: .6rem; font-size: .73rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .facts dd { font: 500 1.3rem/1.4 var(--serif); }
@@ -260,7 +262,7 @@ footer a:hover, #cookie-prefs:hover { color: var(--white); }
 	.page-hero { padding: 3.5rem 1.25rem 3rem; }
 	.trust-strip, .breadcrumb, #cookie-banner { padding-inline: 1.25rem; }
 	footer { padding-inline: 1.25rem; }
-	.steps, .facts, .registration { grid-template-columns: 1fr; }
+	.steps, .facts, .facts:has(> :nth-child(2):last-child), .registration { grid-template-columns: 1fr; }
 	.panel { padding: 1.75rem 1.25rem; }
 }
 @media (max-width: 600px) {
