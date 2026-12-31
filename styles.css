@@ -103,7 +103,7 @@ section { padding: 6.5rem 2rem; }
 .sheet dt { grid-column: 1 / -1; font: 500 1.22rem/1.35 var(--serif); font-variant-numeric: lining-nums; }
 .sheet dd { font-size: .8rem; color: var(--ink-muted); }
 .sheet .grade { font-weight: 600; color: var(--accent); }
-.bar { background: linear-gradient(var(--ink), var(--ink)) no-repeat 100% 50% / 0 86%; }
+.bar { background: linear-gradient(var(--ink), var(--ink)) no-repeat 100% 50% / 0 100%; }
 .sheet-foot { margin: 1rem 0 0; font-size: .8rem; line-height: 1.55; }
 
 .statement { padding: 7rem 2rem; background: var(--navy-2); }
@@ -138,7 +138,7 @@ section { padding: 6.5rem 2rem; }
 }
 @keyframes rise { from { transform: translateY(105%); } }
 @keyframes settle { from { transform: translateY(28px); } }
-@keyframes uncover { from { background-size: 100% 86%; } }
+@keyframes uncover { from { background-size: 100% 100%; } }
 @keyframes light { from { opacity: .4; } to { opacity: 1; } }
 
 .page-hero { padding: 6rem 2rem 5rem; }
