@@ -5,7 +5,7 @@ title: "Email and impersonation fraud"
 question: "Who sent this, and how did they do it?"
 line: "We trace the emails, domains and accounts used to impersonate your business."
 description: "Someone impersonating your business or directors by email? We examine the messages, domains and accounts, and give you a timeline and indicators to block."
-intro: "An email from your managing director asks for an urgent £45,000 transfer. The name is right. The address is one letter out. We examine the message and the domains and accounts behind it, then set out what happened in order."
+intro: "An email from your managing director asks for an urgent transfer. The name is right. The address is one letter out. We examine the message and the domains and accounts behind it, then set out what happened in order."
 alert: "If money has already left your account, call your bank now on a number you know is genuine. Then report it at <a href='https://www.reportfraud.police.uk/' class='plain-link' rel='noopener'>reportfraud.police.uk</a>, or to Police Scotland on 101. Don't wait for our report."
 checks:
   - "Email headers, and whether the message came from your own mail system or a copycat address"
