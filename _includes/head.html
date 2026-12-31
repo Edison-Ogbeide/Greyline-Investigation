@@ -1,4 +1,4 @@
-{% capture full_title %}{{ page.title }}{% unless page.url == '/' %} | Greyline Investigations{% endunless %}{% endcapture %}
+{% capture full_title %}{% if page.seo_title %}{{ page.seo_title }}{% else %}{{ page.title }}{% unless page.url == '/' %} | Greyline Investigations{% endunless %}{% endif %}{% endcapture %}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ full_title }}</title>

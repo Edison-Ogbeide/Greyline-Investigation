@@ -1,68 +1,154 @@
 ---
 title: "About"
-description: "Greyline Investigations is a small UK-registered private intelligence firm based in Manchester. See why it was founded, how it is led and the work it refuses."
+seo_title: "About Greyline Investigations | Private Intelligence Firm"
+description: "Greyline Investigations is an independent private intelligence firm based in Manchester. We check companies, people and digital evidence in the UK and Nigeria."
+areas:
+  - name: "Corporate intelligence"
+    line: "Who is behind a company, who you are hiring, and what the records say about them."
+    services: ["Business and supplier due diligence", "Pre-hire vetting"]
+  - name: "Cyber intelligence"
+    line: "Who is behind a suspicious email, a lookalike domain or someone posing as your business."
+    services: ["Email and impersonation fraud"]
+  - name: "Personal and executive intelligence"
+    line: "Whether someone is who they say they are, and what strangers can find out about you."
+    services: ["Romance fraud check", "Pre-commitment vetting", "Digital exposure review"]
+  - name: "Digital evidence"
+    line: "Digital material kept, recorded and examined before it disappears."
+    services: ["Digital evidence preservation"]
+  - name: "International intelligence"
+    line: "Companies, premises, land and building work in Nigeria, checked in the records and in person."
+    services: ["Nigeria market entry checks", "Site verification in Nigeria"]
 ---
 <section class="page-hero">
 	<div class="container">
-		<span class="eyebrow">About Greyline &middot; Company no. {{ site.company.company_number }}</span>
-		<h1>A small firm, <em>personally accountable.</em></h1>
-		<p>{{ site.company.legal_name }} is a UK-registered private intelligence firm based in Manchester. We work with individuals and businesses on matters that call for discretion, evidence, or both.</p>
+		<span class="eyebrow">About Greyline</span>
+		<h1 class="stack"><span>Independent intelligence.</span> <span>Verified facts.</span> <em>Better decisions.</em></h1>
+		<p>Greyline Investigations is an independent private intelligence firm based in Manchester. We work in the UK and Nigeria for individuals, businesses and organisations with a decision to make and no wish to guess.</p>
+		<div class="actions">
+			<a href="/services/" class="btn">Explore our services</a>
+			<a href="/submit-inquiry/" class="btn btn-line">Submit inquiry</a>
+		</div>
 	</div>
 </section>
 {% include breadcrumb.html %}
 
 <section>
-	<div class="narrow body">
-		<span class="eyebrow">Why Greyline</span>
-		<h2>Why <em>Greyline?</em></h2>
-		<hr class="rule">
-		<p>Too much private intelligence work still runs on informal notes and findings that were never built to survive scrutiny. Greyline was founded to close that gap.</p>
-		<p>Every engagement is led personally. Every finding is sourced and documented. Our methods are published, so you can see how we work before you instruct us. The result is a report you can act on, and explain to someone else, when it matters most.</p>
-		<p><a href="/methodology/" class="text-link">Read our methodology &rarr;</a></p>
+	<div class="container split">
+		<div>
+			<span class="eyebrow">Why Greyline exists</span>
+			<h2>Clarity where <em>certainty matters</em>.</h2>
+			<hr class="rule">
+			<p>Important decisions are often made with half the information. When that goes wrong, it can be expensive and hard to undo.</p>
+			<p>Greyline exists to close that gap. We set out what is known, what is still uncertain and where the risks are, while there is still time to act.</p>
+			<p><strong>We don't collect information for its own sake.</strong> We establish the facts, weigh what they mean and tell you plainly.</p>
+		</div>
+		<ul class="rows quotes">
+			<li>A business signs with a partner it hasn't checked.</li>
+			<li>An investor sends money abroad on the strength of photos and promises.</li>
+			<li>A company finds that someone is sending emails in its name.</li>
+			<li>Someone learns that the person they met online doesn't exist.</li>
+		</ul>
 	</div>
 </section>
 
 <section class="tint">
 	<div class="container">
 		<div class="section-head">
-			<span class="eyebrow">Who leads the work</span>
-			<h2>One lead investigator, <em>start to finish</em>.</h2>
+			<span class="eyebrow">What we do</span>
+			<h2>Five areas of work, <em>one standard</em>.</h2>
 			<hr class="rule">
-			<p>The lead investigator is accountable to you for the whole engagement, and reviews and signs off every report before it reaches you.</p>
 		</div>
-		<h3 class="list-title">Qualifications held</h3>
-		<ul class="included">
-			<li>MSc Cybersecurity, Liverpool John Moores University</li>
-			<li>BSc, Babcock University</li>
-			<li>TryHackMe Security Engineer</li>
+		<ol class="areas">
+			{% for a in page.areas %}<li>
+				<h3>{{ a.name }}</h3>
+				<p>{{ a.line }}</p>
+				<ul>
+					{% for t in a.services %}{% assign s = site.services | where: "title", t | first %}<li><a href="{{ s.url }}">{{ s.title }} <span aria-hidden="true">&rarr;</span></a></li>
+					{% endfor %}
+				</ul>
+			</li>
+			{% endfor %}
+		</ol>
+		<p class="after">We look at each request on its own. You see the scope, what you will receive and the limits of the work in writing before it starts.</p>
+	</div>
+</section>
+
+<section>
+	<div class="container split">
+		<div>
+			<span class="eyebrow">Our approach</span>
+			<h2>Evidence <em>before assumption</em>.</h2>
+			<hr class="rule">
+			<p>Information is only as good as its source. We check where it came from, how far it can be trusted and what it really shows.</p>
+			<p><a href="/methodology/" class="text-link">Read our methodology &rarr;</a></p>
+		</div>
+		<ul class="rows">
+			<li><h3>Independent judgement</h3><p>We follow the evidence, not the answer you hoped for. If we find something important that you won't like, it goes in the report.</p></li>
+			<li><h3>A defined question</h3><p>Every engagement starts with an agreed purpose and scope. We collect what that question needs and no more.</p></li>
+			<li><h3>Sources weighed</h3><p>We judge how reliable each source is and look for independent support wherever the material allows.</p></li>
+			<li><h3>Facts kept apart from opinion</h3><p>The report separates established facts, unverified leads, our own assessment and the questions still open.</p></li>
+			<li><h3>One person accountable</h3><p>The lead investigator reviews and signs off every report, and answers to you for it.</p></li>
+		</ul>
+	</div>
+</section>
+
+<section class="tint">
+	<div class="container split">
+		<div>
+			<span class="eyebrow">Our international approach</span>
+			<h2>UK based. <em>Internationally focused.</em></h2>
+			<hr class="rule">
+			<p>Some questions can't be answered from a desk. They need someone who knows the place, can reach the local records and can stand on the site.</p>
+			<dl class="places">
+				<div><dt>In the UK</dt><dd>We agree the scope, analyse the findings, write the report and deal with you directly. UK law governs the work we do for you.</dd></div>
+				<div><dt>In Nigeria</dt><dd>Vetted local partners check records and visit premises, land and building sites, under written confidentiality agreements.</dd></div>
+				<div><dt>Anywhere else</dt><dd>We don't send people to visit sites outside Nigeria. If a matter reaches another country, we work from remote research and tell you its limits.</dd></div>
+			</dl>
+		</div>
+		<svg class="route" viewBox="0 0 360 520" role="img" aria-label="Line map linking Manchester in the UK with Nigeria">
+			<g class="grid"><path d="M0 90H360M0 180H360M0 270H360M0 360H360M0 450H360M90 0V520M180 0V520M270 0V520"/></g>
+			<g class="deg"><text x="6" y="84">50° N</text><text x="6" y="174">40° N</text><text x="6" y="264">30° N</text><text x="6" y="354">20° N</text><text x="6" y="444">10° N</text></g>
+			<path class="line" d="M160 59C255 170 285 320 258 458"/>
+			<circle class="dot" cx="160" cy="59" r="6"/><circle class="dot" cx="258" cy="458" r="6"/>
+			<text class="city" x="176" y="54">Manchester</text><text class="city" x="244" y="490" text-anchor="end">Nigeria</text>
+		</svg>
+	</div>
+</section>
+
+<section class="navy" id="refuse">
+	<div class="container">
+		<div class="section-head">
+			<span class="eyebrow">Our principles</span>
+			<h2>The work we refuse <em>defines the work we accept.</em></h2>
+			<hr class="rule">
+			<p>How we investigate matters as much as what we find. These limits protect our clients, the people we look into and the evidence itself.</p>
+		</div>
+		<ul class="refusals two">
+			<li><strong>Lawful methods only</strong>We do not hack accounts, intercept private communications or pay for unlawfully obtained data, even where a client offers to pay for it separately.</li>
+			<li><strong>No false identities</strong>We do not pretend to be someone else to get information.</li>
+			<li><strong>Evidence left intact</strong>We do not invent, alter or misrepresent evidence. We report what the material supports and no more.</li>
+			<li><strong>Independent reporting</strong>We do not inflate findings to justify a fee, or hide the limits of the work. A clean finding is reported as a clean finding.</li>
+			<li><strong>Confidentiality</strong>We do not discuss live or past cases publicly. We do not confirm or deny to anyone that you are a client.</li>
+			<li><strong>Responsible instructions</strong>We turn down work that is unlawful, excessive or has no legitimate purpose. We do not take instructions for immigration enforcement, or work that means misleading a court, regulator or tribunal.</li>
 		</ul>
 	</div>
 </section>
 
 <section>
-	<div class="narrow body">
-		<span class="eyebrow">UK and Nigeria</span>
-		<h2>UK registered, with <em>in-country partners</em>.</h2>
-		<hr class="rule">
-		<p>{{ site.company.legal_name }} is registered in England and Wales and governed by UK law. For work that has to be done in Nigeria, such as company registration checks and site visits, we use vetted partners under written confidentiality agreements.</p>
-		<p>The lead investigator on any cross-border engagement stays in the UK and is personally accountable to you for the integrity of the work done there.</p>
-	</div>
-</section>
-
-<section class="navy" id="refuse">
-	<div class="narrow">
-		<span class="eyebrow">What we will not do</span>
-		<h2>The work we refuse <em>defines the work we accept.</em></h2>
-		<hr class="rule">
-		<p>Most firms have a list of things they will not do. Few publish it. We publish ours because the boundary protects the client, the subject and the firm.</p>
-		<ul class="refusals">
-			<li><strong>We do not hack accounts or intercept private communications.</strong> We work from publicly available information, lawfully obtained records, and material you have the right to share.</li>
-			<li><strong>We do not impersonate people to extract information.</strong> Pretexting and false identities are not part of how we work.</li>
-			<li><strong>We do not pay for unlawfully obtained data.</strong> That holds even where a client offers to pay for it separately.</li>
-			<li><strong>We do not take instructions for immigration enforcement.</strong> If a check relates to a visa, we work for the sponsor only.</li>
-			<li><strong>We do not inflate findings to justify a fee.</strong> A clean finding is reported as a clean finding.</li>
-			<li><strong>We do not take work that requires misleading a court, regulator or tribunal.</strong></li>
-			<li><strong>We do not discuss live or past cases publicly.</strong> We do not confirm or deny to anyone that you are a client.</li>
+	<div class="container split">
+		<div>
+			<span class="eyebrow">Governance and privacy</span>
+			<h2>Responsibility is <em>built into the process</em>.</h2>
+			<hr class="rule">
+			<p>Our work involves sensitive information about real people. These are the rules we hold ourselves to.</p>
+			<p><a href="/privacy-policy/" class="text-link">Privacy policy &rarr;</a></p>
+			<p><a href="/how-it-works/" class="text-link">How an engagement works &rarr;</a></p>
+		</div>
+		<ul class="rows">
+			<li><h3>Data protection</h3><p>We work under UK GDPR and the Data Protection Act 2018, and check that there is a lawful basis before we accept a matter.</p></li>
+			<li><h3>Confidentiality</h3><p>We put a confidentiality agreement in place before you share evidence or other people's details. The privacy policy says what we keep and for how long.</p></li>
+			<li><h3>Digital evidence</h3><p>We handle it in line with the ACPO principles: originals left unaltered, and a record of what we collected, when and how.</p></li>
+			<li><h3>Partners</h3><p>Anyone who works on a matter for us agrees in writing what they will do, what they will report and what stays confidential.</p></li>
 		</ul>
 	</div>
 </section>
@@ -74,8 +160,8 @@ description: "Greyline Investigations is a small UK-registered private intellige
 			<p>{{ site.company.legal_name }}<span>Registered in England and Wales, no. {{ site.company.company_number }}</span><span>Registered office: {{ site.company.registered_office }}</span></p>
 		</div>
 		<div>
-			<h2>Standards</h2>
-			<p>UK GDPR and Data Protection Act 2018<span>ICO registration no. {{ site.company.ico_number }}. <a href="https://ico.org.uk/ESDWebPages/Entry/{{ site.company.ico_number }}" rel="noopener">Check it on the ICO register</a></span><span>Digital evidence is handled in line with the ACPO principles. The <a href="/privacy-policy/">privacy policy</a> explains what we keep and for how long.</span></p>
+			<h2>Data protection register</h2>
+			<p>ICO no. {{ site.company.ico_number }}<span>Registered with the Information Commissioner's Office. <a href="https://ico.org.uk/ESDWebPages/Entry/{{ site.company.ico_number }}" rel="noopener">Check it on the ICO register</a></span></p>
 		</div>
 		<div>
 			<h2>Direct contact</h2>
@@ -83,4 +169,14 @@ description: "Greyline Investigations is a small UK-registered private intellige
 		</div>
 	</div>
 </section>
-{% include cta.html %}
+
+<section class="cta-panel">
+	<div class="narrow">
+		<span class="eyebrow">Intelligence with purpose</span>
+		<h2>When the facts matter, start with <em>the right questions</em>.</h2>
+		<p>Tell us what you need to establish. We will say whether we can help, how we would go about it and what happens next.</p>
+		<div class="actions">
+			<a href="/submit-inquiry/" class="btn">Submit inquiry</a>
+		</div>
+	</div>
+</section>
