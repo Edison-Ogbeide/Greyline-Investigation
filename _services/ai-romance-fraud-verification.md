@@ -15,6 +15,7 @@ checks:
 receive: "A written report with a clear assessment: red flag, amber flag, or no significant indicators."
 turnaround: "48 to 72 hours once we have what we need."
 limits: "A real photo can still be used by someone who is lying, and tools that detect AI images can be wrong. We tell you how confident we are in each finding. We can't promise to get money back."
+related: [pre-commitment-intelligence-assessment, digital-exposure-profile-personal, digital-evidence-preservation]
 faq:
   - q: "Will they know I asked?"
     a: "We don't contact them. The work uses what you give us and what is publicly available."

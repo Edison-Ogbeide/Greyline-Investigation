@@ -16,11 +16,11 @@ company:
 
 groups:
   - name: "For you and your family"
-    line: "Checks on a relationship, on your own exposure online, or on who is behind threats."
+    line: "Checks on a relationship, or on what is public about you."
   - name: "For your business"
-    line: "Checks on a company or a candidate before you sign or hire."
+    line: "Checks on companies, candidates and suspicious emails, in the UK and Nigeria."
   - name: "Property and evidence"
-    line: "Independent checks on a site in Nigeria, or on a document, photo or recording."
+    line: "Independent checks on a site in Nigeria, and help with online threats, fake accounts and doubtful files."
 
 # Jekyll skips dotfiles unless told otherwise.
 include:

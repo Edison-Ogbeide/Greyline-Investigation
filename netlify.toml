@@ -117,6 +117,11 @@
   status = 301
 
 [[redirects]]
+  from = "/services/executive-exposure-review"
+  to = "/services/digital-exposure-profile-personal/"
+  status = 301
+
+[[redirects]]
   from = "/services/executive-exposure-profile"
   to = "/services/digital-exposure-profile-personal/"
   status = 301
@@ -137,13 +142,23 @@
   status = 301
 
 [[redirects]]
-  from = "/services/personal-threat-monitoring"
-  to = "/services/personal-threat-intelligence/"
+  from = "/services/counterparty-intelligence-report"
+  to = "/services/business-supplier-due-diligence/"
   status = 301
 
 [[redirects]]
-  from = "/services/counterparty-intelligence-report"
-  to = "/services/business-supplier-due-diligence/"
+  from = "/services/document-authenticity-assessment"
+  to = "/services/digital-evidence-preservation/"
+  status = 301
+
+[[redirects]]
+  from = "/services/personal-threat-intelligence"
+  to = "/services/digital-evidence-preservation/"
+  status = 301
+
+[[redirects]]
+  from = "/services/personal-threat-monitoring"
+  to = "/services/digital-evidence-preservation/"
   status = 301
 
 [[redirects]]
@@ -218,22 +233,22 @@
 
 [[redirects]]
   from = "/products/provenance"
-  to = "/services/document-authenticity-assessment/"
+  to = "/services/digital-evidence-preservation/"
   status = 301
 
 [[redirects]]
   from = "/services/voice-authentication-vishing-detection"
-  to = "/services/document-authenticity-assessment/"
+  to = "/services/digital-evidence-preservation/"
   status = 301
 
 [[redirects]]
   from = "/services/ai-generated-evidence-detection"
-  to = "/services/document-authenticity-assessment/"
+  to = "/services/digital-evidence-preservation/"
   status = 301
 
 [[redirects]]
   from = "/services/synthetic-media-authenticity-report"
-  to = "/services/document-authenticity-assessment/"
+  to = "/services/digital-evidence-preservation/"
   status = 301
 
 [[redirects]]
@@ -529,5 +544,5 @@
 
 [[redirects]]
   from = "/media/provenance/specimen-report.pdf"
-  to = "/services/document-authenticity-assessment/"
+  to = "/services/digital-evidence-preservation/"
   status = 301

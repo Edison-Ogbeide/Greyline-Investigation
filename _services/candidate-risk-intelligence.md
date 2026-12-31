@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 8
 group: "For your business"
 title: "Pre-hire vetting"
 question: "Is this candidate who they say they are?"
@@ -15,5 +15,6 @@ checks:
   - "Press coverage and public online conduct relevant to the role"
 receive: "A written report limited to what is relevant to the role, and a call to discuss it."
 turnaround: "10 to 14 working days once we have the candidate's details."
+related: [business-supplier-due-diligence, nigeria-market-entry-checks, digital-exposure-profile-personal]
 limits: "The candidate needs to know that checks are being made. We don't carry out DBS checks, so if the role needs one, arrange it separately. We leave out protected characteristics that have no bearing on the job."
 ---

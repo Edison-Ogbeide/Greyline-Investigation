@@ -5,7 +5,7 @@ layout: default
 	<div class="container">
 		<span class="eyebrow">{{ page.group }} &middot; Service</span>
 		<h1>{{ page.title }}</h1>
-		<p>{{ page.line }}</p>
+		<p>{{ page.strapline | default: page.line }}</p>
 	</div>
 </section>
 {% include breadcrumb.html %}
@@ -16,14 +16,29 @@ layout: default
 		<h2>{{ page.question }}</h2>
 		<hr class="rule">
 		<p>{{ page.intro }}</p>
+		{% if page.audience %}<p>{{ page.audience }}</p>{% endif %}
 		{% if page.alert %}<p class="note">{{ page.alert }}</p>{% endif %}
 	</div>
 </section>
 
+{% if page.uses %}
+<section class="body" style="padding-top:0">
+	<div class="narrow">
+		<span class="eyebrow">Common situations</span>
+		<h2>When people <em>use it</em>.</h2>
+		<hr class="rule">
+		<ul class="points">
+			{% for u in page.uses %}<li>{{ u }}</li>
+			{% endfor %}
+		</ul>
+	</div>
+</section>
+{% endif %}
+
 <section class="body" style="padding-top:0">
 	<div class="container">
 		<span class="eyebrow">What's included</span>
-		<h2>What we <em>check</em>.</h2>
+		<h2>What we <em>{{ page.checks_verb | default: "check" }}</em>.</h2>
 		<hr class="rule">
 		<ul class="included">
 			{% for c in page.checks %}<li>{{ c }}</li>
@@ -36,7 +51,7 @@ layout: default
 <section class="body" style="padding-top:0">
 	<div class="container">
 		<span class="eyebrow">Options</span>
-		<h2>Two ways to <em>use it</em>.</h2>
+		<h2>{% if page.options.size == 2 %}Two{% else %}Three{% endif %} ways to <em>use it</em>.</h2>
 		<table class="compare options">
 			<thead><tr><th scope="col">Option</th><th scope="col">Best for</th><th scope="col">What you get</th></tr></thead>
 			<tbody>
@@ -55,9 +70,10 @@ layout: default
 		<dl class="facts">
 			{% if page.receive %}<div><dt>You receive</dt><dd>{{ page.receive }}</dd></div>{% endif %}
 			<div><dt>{{ page.time_label | default: "Usual time" }}</dt><dd>{{ page.turnaround }}</dd></div>
-			<div><dt>Cost</dt><dd>A fixed fee, agreed in writing before we start.</dd></div>
+			<div><dt>Cost</dt><dd>{{ page.cost | default: "A fixed fee, agreed in writing before we start." }}</dd></div>
+			{% if page.frequency %}<div><dt>How often</dt><dd>{{ page.frequency }}</dd></div>{% endif %}
 		</dl>
-		{% unless page.group == "For your business" %}<p class="facts-note">If you are an individual signing from home or online, you usually have 14 days to cancel. The usual time above applies if you ask us in writing to start before those 14 days are up. <a href="/how-it-works/#cancel" class="plain-link">How cancelling works</a></p>{% endunless %}
+		{% if page.individuals or page.group != "For your business" %}<p class="facts-note">If you are an individual signing from home or online, you usually have 14 days to cancel. The {{ page.time_label | default: "Usual time" | downcase }} above applies if you ask us in writing to start before those 14 days are up. <a href="/how-it-works/#cancel" class="plain-link">How cancelling works</a></p>{% endif %}
 	</div>
 </section>
 
@@ -98,18 +114,13 @@ layout: default
 </section>
 {% endif %}
 
-{% assign others = site.services | where_exp: "s", "s.url != page.url" | sort: "order" %}
-{% assign same = others | where: "group", page.group %}
-{% assign rest = others | where_exp: "s", "s.group != page.group" %}
-{% assign related = same | concat: rest | slice: 0, 3 %}
-{% if page.related %}{% assign related = page.related %}{% endif %}
-{% if related.size > 0 %}
+{% if page.related %}
 <section class="tint">
 	<div class="container">
 		<span class="eyebrow">Related services</span>
 		<h2>You may also <em>need</em>.</h2>
 		<div class="grid-3">
-			{% for r in related %}{% if page.related %}{% assign s = site.services | where: "slug", r | first %}{% else %}{% assign s = r %}{% endif %}
+			{% for slug in page.related %}{% assign s = site.services | where: "slug", slug | first %}
 			<a href="{{ s.url }}" class="card"><h3>{{ s.title }}</h3><p>{{ s.line }}</p><span class="go" aria-hidden="true">Explore &rarr;</span></a>
 			{% endfor %}
 		</div>
