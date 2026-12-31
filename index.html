@@ -1,66 +1,81 @@
 ---
 title: "Greyline Investigations | Site checks in Nigeria, company checks and background checks"
 ---
-<section class="hero">
-	<div>
-		<span class="eyebrow">Site checks in Nigeria &middot; Company checks &middot; Background checks</span>
-		<h1>Know what's true <em>before you pay.</em></h1>
-		<p class="subhead">We check property and building work in Nigeria, and companies and people, for clients in the UK and abroad.</p>
-		<p class="sub">You get a written report that shows where every finding came from.</p>
-		<div class="actions">
-			<a href="/submit-inquiry/" class="btn">Submit inquiry</a>
-			<a href="/services/" class="btn btn-line">View services</a>
+<section class="hero hero-home">
+	<div class="hero-grid">
+		<div class="hero-copy">
+			<span class="eyebrow">Site checks in Nigeria &middot; Company checks &middot; Background checks</span>
+			<h1><span class="line"><span>Know what's true</span></span> <span class="line"><em>before you pay.</em></span></h1>
+			<p class="subhead">We check property and building work in Nigeria, and companies and people, for clients in the UK and abroad.</p>
+			<p class="sub">You get a written report that shows where every finding came from.</p>
+			<div class="actions">
+				<a href="/submit-inquiry/" class="btn">Submit inquiry</a>
+				<a href="/services/" class="btn btn-line">View services</a>
+			</div>
 		</div>
+		<figure class="sheet">
+			<figcaption>
+				<span class="sheet-tag">Sample report</span>
+				<span>Fictional case</span>
+			</figcaption>
+			<p class="sheet-client">Client <span class="withheld"><span class="sr">name withheld</span></span></p>
+			<dl>
+				<div><dt><span class="bar">Person B is registered as holding more than 75% of the shares. Director A holds none.</span></dt><dd>Companies House</dd><dd class="grade">A2</dd></div>
+				<div><dt><span class="bar">The Lagos address was open and staffed, but the sign named another business.</span></dt><dd>Site visit, photos 1 to 6</dd><dd class="grade">B2</dd></div>
+				<div><dt><span class="bar">No court judgments for debt were found against the company.</span></dt><dd>Register of Judgments</dd><dd class="grade">A1</dd></div>
+			</dl>
+			<p class="sheet-foot">Each grade shows how reliable the source is and how likely the finding is to be true. <a href="/media/due-diligence/sample-report.pdf" class="plain-link">Read the sample (PDF)</a></p>
+		</figure>
 	</div>
 </section>
 
-<section class="trust-strip"><p>If we find nothing wrong, the report says so.</p></section>
+<section class="statement">
+	{% assign words = "Every finding shows its source. What we could not confirm is listed too. If we find nothing wrong, the report says so." | split: " " %}
+	<p>{% for w in words %}<span style="--i:{{ forloop.index0 }}">{{ w }}</span> {% endfor %}</p>
+</section>
 
-<section class="tint" id="nigeria">
-	<div class="container">
-		<div class="section-head">
+<section id="nigeria">
+	<div class="container split">
+		<div class="split-head">
 			<span class="eyebrow">Building or buying in Nigeria</span>
 			<h2>See it for yourself, <em>from abroad</em>.</h2>
 			<hr class="rule">
 			<p>When you pay for land or a build from another country, the person sending you updates is often the person being paid. We send someone independent to look.</p>
+			<p><a href="/products/verify/" class="text-link">Site verification in Nigeria &rarr;</a></p>
+			<p><a href="/media/verify/specimen-report.pdf" class="text-link">Read a sample site report (PDF) &rarr;</a></p>
 		</div>
-		<div class="grid-3">
-			<div class="card"><h3>Before you buy</h3><p>Is the land or property there, is it as described, and who is using it?</p></div>
-			<div class="card"><h3>Before you pay a stage</h3><p>Has the builder reached the stage they are asking you to pay for?</p></div>
-			<div class="card"><h3>While work goes on</h3><p>Monthly visits, with photos from the same positions so you can compare progress.</p></div>
-		</div>
-		<p class="more"><a href="/products/verify/" class="text-link">Site verification in Nigeria &rarr;</a></p>
-		<p class="more"><a href="/media/verify/specimen-report.pdf" class="text-link">Read a sample site report (PDF) &rarr;</a></p>
+		<ul class="moments">
+			<li><h3>Before you buy</h3><p>Is the land or property there, is it as described, and who is using it?</p></li>
+			<li><h3>Before you pay a stage</h3><p>Has the builder reached the stage they are asking you to pay for?</p></li>
+			<li><h3>While work goes on</h3><p>Monthly visits, with photos from the same positions so you can compare progress.</p></li>
+		</ul>
 	</div>
 </section>
 
-<section id="services">
+<section class="tint" id="services">
 	<div class="container">
 		<div class="section-head">
 			<span class="eyebrow">Start here</span>
-			<h2>I need help <em>with&hellip;</em></h2>
+			<h2>What do you need to <em>know?</em></h2>
 			<hr class="rule">
 		</div>
-		<div class="grid-3">
-			{% for g in site.groups %}
-			{% assign list = site.services | where: "group", g.name | sort: "order" %}
-			{% if list.size > 0 %}
-			<div class="card">
-				<h3>{{ g.name }}</h3>
-				<p>{{ g.line }}</p>
-				<ul>
-					{% for s in list %}<li><a href="{{ s.url }}">{{ s.title }} &rarr;</a></li>
-					{% endfor %}
-				</ul>
-			</div>
-			{% endif %}
-			{% endfor %}
+		{% for g in site.groups %}
+		{% assign list = site.services | where: "group", g.name | sort: "order" %}
+		{% if list.size > 0 %}
+		<div class="ask">
+			<h3>{{ g.name }}</h3>
+			<ul>
+				{% for s in list %}<li><a href="{{ s.url }}"><span class="q">{{ s.question }}</span> <span class="n">{{ s.title }} <span aria-hidden="true">&rarr;</span></span></a></li>
+				{% endfor %}
+			</ul>
 		</div>
-		<p class="more"><a href="/services/" class="text-link">All services &rarr;</a></p>
+		{% endif %}
+		{% endfor %}
+		<p class="more"><a href="/services/" class="text-link">Compare all services &rarr;</a></p>
 	</div>
 </section>
 
-<section class="tint" id="how">
+<section id="how">
 	<div class="container">
 		<div class="section-head">
 			<span class="eyebrow">Before you decide</span>
