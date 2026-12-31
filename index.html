@@ -1,12 +1,12 @@
 ---
-title: "Greyline Investigations | Site checks in Nigeria, company checks and background checks"
+title: "Greyline Investigations | Background, company, fraud and property checks"
 ---
 <section class="hero hero-home">
 	<div class="hero-grid">
 		<div class="hero-copy">
-			<span class="eyebrow">Site checks in Nigeria &middot; Company checks &middot; Background checks</span>
-			<h1><span class="line"><span>Know what's true</span></span> <span class="line"><em>before you pay.</em></span></h1>
-			<p class="subhead">We check property and building work in Nigeria, and companies and people, for clients in the UK and abroad.</p>
+			<span class="eyebrow">People &middot; Companies &middot; Property &middot; Digital evidence</span>
+			<h1><span class="line"><span>Know what's true</span></span> <span class="line"><em>before you decide.</em></span></h1>
+			<p class="subhead">We check people, companies, property and digital evidence for private clients and businesses in the UK and Nigeria.</p>
 			<p class="sub">You get a written report that shows where every finding came from.</p>
 			<div class="actions">
 				<a href="/submit-inquiry/" class="btn">Submit inquiry</a>
@@ -15,49 +15,26 @@ title: "Greyline Investigations | Site checks in Nigeria, company checks and bac
 		</div>
 		<figure class="sheet">
 			<figcaption>
-				<span class="sheet-tag">Sample report</span>
-				<span>Fictional case</span>
+				<span class="sheet-tag">Example findings</span>
+				<span>Fictional cases</span>
 			</figcaption>
-			<p class="sheet-client">Client <span class="withheld"><span class="sr">name withheld</span></span></p>
 			<dl>
-				<div><dt><span class="bar">Person B is registered as holding more than 75% of the shares. Director A holds none.</span></dt><dd>Companies House</dd><dd class="grade">A2</dd></div>
-				<div><dt><span class="bar">The Lagos address was open and staffed, but the sign named another business.</span></dt><dd>Site visit, photos 1 to 6</dd><dd class="grade">B2</dd></div>
-				<div><dt><span class="bar">No court judgments for debt were found against the company.</span></dt><dd>Register of Judgments</dd><dd class="grade">A1</dd></div>
+				<div><dt><span class="kind">A person met online</span><span class="bar">The profile photos belong to someone else and were posted years earlier under another name.</span></dt><dd>Reverse image search</dd><dd class="grade">B2</dd></div>
+				<div><dt><span class="kind">A company</span><span class="bar">One person holds more than 75% of the shares. The director you met holds none.</span></dt><dd>Companies House</dd><dd class="grade">A2</dd></div>
+				<div><dt><span class="kind">A building site</span><span class="bar">The walls are up, but the roof you were asked to pay for has not been started.</span></dt><dd>Site visit, dated photos</dd><dd class="grade">B1</dd></div>
 			</dl>
-			<p class="sheet-foot">Each grade shows how reliable the source is and how likely the finding is to be true. <a href="/media/due-diligence/sample-report.pdf" class="plain-link">Read the sample (PDF)</a></p>
+			<p class="sheet-foot">Each grade shows how reliable the source is and how likely the finding is to be true. Read a full sample: <a href="/media/due-diligence/sample-report.pdf" class="plain-link">company report (PDF)</a> or <a href="/media/verify/specimen-report.pdf" class="plain-link">site report (PDF)</a>.</p>
 		</figure>
-	</div>
-</section>
-
-<section class="statement">
-	{% assign words = "Every finding shows its source. What we could not confirm is listed too. If we find nothing wrong, the report says so." | split: " " %}
-	<p>{% for w in words %}<span style="--i:{{ forloop.index0 }}">{{ w }}</span> {% endfor %}</p>
-</section>
-
-<section id="nigeria">
-	<div class="container split">
-		<div class="split-head">
-			<span class="eyebrow">Building or buying in Nigeria</span>
-			<h2>See it for yourself, <em>from abroad</em>.</h2>
-			<hr class="rule">
-			<p>When you pay for land or a build from another country, the person sending you updates is often the person being paid. We send someone independent to look.</p>
-			<p><a href="/products/verify/" class="text-link">Site verification in Nigeria &rarr;</a></p>
-			<p><a href="/media/verify/specimen-report.pdf" class="text-link">Read a sample site report (PDF) &rarr;</a></p>
-		</div>
-		<ul class="moments">
-			<li><h3>Before you buy</h3><p>Is the land or property there, is it as described, and who is using it?</p></li>
-			<li><h3>Before you pay a stage</h3><p>Has the builder reached the stage they are asking you to pay for?</p></li>
-			<li><h3>While work goes on</h3><p>Monthly visits, with photos from the same positions so you can compare progress.</p></li>
-		</ul>
 	</div>
 </section>
 
 <section class="tint" id="services">
 	<div class="container">
 		<div class="section-head">
-			<span class="eyebrow">Start here</span>
+			<span class="eyebrow">Our services</span>
 			<h2>What do you need to <em>know?</em></h2>
 			<hr class="rule">
+			<p>Find the question closest to yours. Each one is a separate service and ends in a written report.</p>
 		</div>
 		{% for g in site.groups %}
 		{% assign list = site.services | where: "group", g.name | sort: "order" %}
@@ -65,7 +42,7 @@ title: "Greyline Investigations | Site checks in Nigeria, company checks and bac
 		<div class="ask">
 			<h3>{{ g.name }}</h3>
 			<ul>
-				{% for s in list %}<li><a href="{{ s.url }}"><span class="q">{{ s.question }}</span> <span class="n">{{ s.title }} <span aria-hidden="true">&rarr;</span></span></a></li>
+				{% for s in list %}<li><a href="{{ s.url }}"><span class="q">{{ s.question }}</span> <span class="n">{{ s.title }} <span aria-hidden="true">&rarr;</span></span> <span class="d">{{ s.line }}</span></a></li>
 				{% endfor %}
 			</ul>
 		</div>
@@ -75,10 +52,15 @@ title: "Greyline Investigations | Site checks in Nigeria, company checks and bac
 	</div>
 </section>
 
+<section class="statement">
+	{% assign words = "Every finding shows its source. What we could not confirm is listed too. If we find nothing wrong, the report says so." | split: " " %}
+	<p>{% for w in words %}<span style="--i:{{ forloop.index0 }}">{{ w }}</span> {% endfor %}</p>
+</section>
+
 <section id="how">
 	<div class="container">
 		<div class="section-head">
-			<span class="eyebrow">Before you decide</span>
+			<span class="eyebrow">What to expect</span>
 			<h2>See how we <em>work</em>.</h2>
 			<hr class="rule">
 		</div>

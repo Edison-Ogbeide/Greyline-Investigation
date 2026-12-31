@@ -6,7 +6,7 @@ description: "Phone, email and registered office for Greyline Investigations in 
 	<div class="container">
 		<span class="eyebrow">Contact</span>
 		<h1>Speak to us <em>directly.</em></h1>
-		<p>Call or email, whichever is easier. We reply within 24 hours, and contacting us doesn't commit you to anything.</p>
+		<p>We reply within 24 hours, and contacting us doesn't commit you to anything.</p>
 	</div>
 </section>
 {% include breadcrumb.html %}
@@ -19,7 +19,7 @@ description: "Phone, email and registered office for Greyline Investigations in 
 			<hr class="rule">
 		</div>
 		<dl class="facts contact-facts">
-			<div><dt>Phone</dt><dd><a href="tel:{{ site.company.phone | remove: ' ' }}">{{ site.company.phone }}</a></dd></div>
+			<div><dt>Phone</dt><dd>{{ site.company.phone }}</dd></div>
 			<div><dt>Email</dt><dd><a href="mailto:{{ site.company.email }}">{{ site.company.email | replace: '@', '<wbr>@' }}</a></dd></div>
 			<div><dt>Registered office</dt><dd>{{ site.company.registered_office }}</dd></div>
 		</dl>
