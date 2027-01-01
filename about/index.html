@@ -19,7 +19,7 @@ areas:
     line: "Companies, premises, land and building work in Nigeria, checked in the records and in person."
     services: ["Nigeria market entry checks", "Site verification in Nigeria"]
 ---
-<section class="page-hero">
+<section class="page-hero with-map">
 	<div class="container">
 		<span class="eyebrow">About Greyline</span>
 		<h1 class="stack"><span>Independent intelligence.</span> <span>Verified facts.</span> <em>Better decisions.</em></h1>
@@ -29,26 +29,71 @@ areas:
 			<a href="/submit-inquiry/" class="btn btn-line">Submit inquiry</a>
 		</div>
 	</div>
+	{% include about-map.svg %}
 </section>
 {% include breadcrumb.html %}
 
 <section>
-	<div class="container split">
+	<div class="container split close">
 		<div>
 			<span class="eyebrow">Why Greyline exists</span>
 			<h2>Clarity where <em>certainty matters</em>.</h2>
 			<hr class="rule">
+		</div>
+		<div>
 			<p>Important decisions are often made with half the information. When that goes wrong, it can be expensive and hard to undo.</p>
 			<p>Greyline exists to close that gap. We set out what is known, what is still uncertain and where the risks are, while there is still time to act.</p>
 			<p><strong>We don't collect information for its own sake.</strong> We establish the facts, weigh what they mean and tell you plainly.</p>
 		</div>
-		<ul class="rows quotes">
-			<li>A business signs with a partner it hasn't checked.</li>
-			<li>An investor sends money abroad on the strength of photos and promises.</li>
-			<li>A company finds that someone is sending emails in its name.</li>
-			<li>Someone learns that the person they met online doesn't exist.</li>
-		</ul>
 	</div>
+	<ul class="container scenes">
+		<li>
+			<svg viewBox="0 0 320 220" aria-hidden="true">
+				<path class="paper" d="M62 22H258V220H62Z"/>
+				<path class="text" d="M84 50H170M84 70H236M84 84H236M84 98H206"/>
+				<path class="ink" d="M84 168H150M170 168H236"/>
+				<path class="sign" d="M88 160c8-26 16-30 14-12s-4 16 4 4 10-10 10 0 8 2 12-4 8 4 18-2"/>
+				<path class="gap" d="M170 126H236V160H170Z"/>
+				<text class="q" x="203" y="153" text-anchor="middle">?</text>
+				<path class="text" d="M84 182H124M170 182H210"/>
+			</svg>
+			<p>A business signs with a partner it hasn't checked.</p>
+		</li>
+		<li>
+			<svg viewBox="0 0 320 220" aria-hidden="true">
+				<path class="ink" d="M0 176H320"/>
+				<path class="gap" d="M34 176L82 142H292L306 176"/>
+				<path class="ink" d="M82 142v-12M292 142v-12M34 176v-14M306 176v-14M226 176c0-10-4-14-8-18M226 176c0-12 3-16 8-20M262 166c0-7-3-10-6-12M262 166c0-8 3-11 6-14"/>
+				<g transform="rotate(-6 130 90)">
+					<path class="paper" d="M52 20H208V150H52Z"/>
+					<path class="sky" d="M62 30H198V124H62Z"/>
+					<path class="solid" d="M84 124V76L130 48L176 76V124Z"/>
+					<path class="lit" d="M96 84h16v14h-16zM148 84h16v14h-16zM122 98h16v26h-16z"/>
+				</g>
+			</svg>
+			<p>An investor sends money abroad on the strength of photos and promises.</p>
+		</li>
+		<li>
+			<svg viewBox="0 0 320 220" aria-hidden="true">
+				<path class="paper" d="M24 34H296V104H24Z"/><path class="paper" d="M24 122H296V192H24Z"/>
+				<circle class="solid" cx="54" cy="69" r="13"/><circle class="solid" cx="54" cy="157" r="13"/>
+				<text x="80" y="66">accounts@yourfirm.example</text><text x="80" y="154">accounts@yourf<tspan class="odd">l</tspan>rm.example</text>
+				<path class="text" d="M80 84H220M80 172H246"/>
+			</svg>
+			<p>A company finds that someone is sending emails in its name.</p>
+		</li>
+		<li>
+			<svg viewBox="0 0 320 220" aria-hidden="true">
+				<path class="paper" d="M34 26H164V200H34Z"/>
+				<path class="sky" d="M46 38H152V138H46Z"/>
+				<path class="gap" d="M99 54a20 22 0 1 0 .1 0M62 138c2-24 16-34 37-34s35 10 37 34"/>
+				<path class="text" d="M46 156H116M46 172H140"/>
+				<path class="solid" d="M186 52H290V92H200L186 104Z"/><path class="paper" d="M196 116H296V168L282 156H196Z"/>
+				<path class="lit-line" d="M202 66H272M202 78H248"/><path class="text" d="M210 130H280M210 143H256"/>
+			</svg>
+			<p>Someone learns that the person they met online doesn't exist.</p>
+		</li>
+	</ul>
 </section>
 
 <section class="tint">
@@ -81,6 +126,16 @@ areas:
 			<hr class="rule">
 			<p>Information is only as good as its source. We check where it came from, how far it can be trusted and what it really shows.</p>
 			<p><a href="/methodology/" class="text-link">Read our methodology &rarr;</a></p>
+			<svg class="weigh" viewBox="0 0 480 400" role="img" aria-label="How sources become findings. A company record and a site photo that agree support an established fact. A single message stays an unverified lead. A missing record leaves an open question.">
+				<path class="flow" d="M184 62C230 62 226 92 282 92M184 150C230 150 226 104 282 104"/>
+				<path class="flow part" d="M184 238C230 238 226 186 282 186"/>
+				<path class="flow none" d="M184 326C230 326 226 342 282 342"/>
+				<g class="src"><path d="M20 34H184V90H20Z"/><path d="M20 122H184V178H20Z"/><path d="M20 210H184V266H20Z"/><path class="gap" d="M20 298H184V354H20Z"/></g>
+				<text x="33" y="67">Company record</text><text x="33" y="155">Site photo</text><text x="33" y="243">One message</text><text class="dim" x="33" y="331">No record found</text>
+				<path class="report" d="M282 34H460V376H282Z"/><path class="top" d="M282 34H460"/>
+				<path class="sep" d="M300 140H442M300 222H442M300 300H442"/>
+				<text class="out" x="300" y="103">Established fact</text><text class="out" x="300" y="191">Unverified lead</text><text class="out" x="300" y="267">Our assessment</text><text class="out" x="300" y="347">Open question</text>
+			</svg>
 		</div>
 		<ul class="rows">
 			<li><h3>Independent judgement</h3><p>We follow the evidence, not the answer you hoped for. If we find something important that you won't like, it goes in the report.</p></li>
@@ -105,13 +160,10 @@ areas:
 				<div><dt>Anywhere else</dt><dd>We don't send people to visit sites outside Nigeria. If a matter reaches another country, we work from remote research and tell you its limits.</dd></div>
 			</dl>
 		</div>
-		<svg class="route" viewBox="0 0 360 520" role="img" aria-label="Line map linking Manchester in the UK with Nigeria">
-			<g class="grid"><path d="M0 90H360M0 180H360M0 270H360M0 360H360M0 450H360M90 0V520M180 0V520M270 0V520"/></g>
-			<g class="deg"><text x="6" y="84">50° N</text><text x="6" y="174">40° N</text><text x="6" y="264">30° N</text><text x="6" y="354">20° N</text><text x="6" y="444">10° N</text></g>
-			<path class="line" d="M160 59C255 170 285 320 258 458"/>
-			<circle class="dot" cx="160" cy="59" r="6"/><circle class="dot" cx="258" cy="458" r="6"/>
-			<text class="city" x="176" y="54">Manchester</text><text class="city" x="244" y="490" text-anchor="end">Nigeria</text>
-		</svg>
+		<figure class="visit">
+			{% include about-site.svg %}
+			<figcaption>What a site visit looks at. Illustration, not a real case.</figcaption>
+		</figure>
 	</div>
 </section>
 

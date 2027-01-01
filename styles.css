@@ -240,7 +240,6 @@ details p { padding-bottom: 1.25rem; margin: 0; }
 .rows li { padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
 .rows h3 { margin-bottom: .35rem; font-size: 1.5rem; }
 .rows p { margin: 0; text-wrap: pretty; }
-.quotes li { font: 500 1.6rem/1.3 var(--serif); color: var(--ink); text-wrap: balance; }
 .areas { margin-top: 2.5rem; list-style: none; border-top: 1px solid var(--border-2); }
 .areas > li { display: grid; grid-template-columns: 1.1fr 1.3fr 1fr; gap: .5rem 3rem; align-items: baseline; padding: 1.6rem 0; border-bottom: 1px solid var(--rule); }
 .areas h3 { font-size: 1.6rem; }
@@ -251,12 +250,62 @@ details p { padding-bottom: 1.25rem; margin: 0; }
 .places > div { padding: 1.1rem 0; border-top: 1px solid var(--rule); }
 .places dt { font-weight: 600; color: var(--ink); }
 .places dd { color: var(--text-2); }
-.route { display: block; width: 100%; max-width: 420px; height: auto; margin-left: auto; background: var(--navy); }
-.route .grid path { fill: none; stroke: rgba(255,255,255,.1); }
-.route .deg { font: 400 11px var(--sans); fill: rgba(255,255,255,.62); }
-.route .line { fill: none; stroke: var(--accent-lt); stroke-width: 1.5; }
-.route .dot { fill: var(--accent-lt); }
-.route .city { font: 500 24px var(--serif); fill: var(--white); }
+/* Drawings on the About page: navy, ice and one red, all vector */
+.with-map { overflow: hidden; padding-block: 8rem 7.5rem; }
+.with-map .container { z-index: 1; }
+.with-map p { max-width: 34rem; }
+.with-map .map { position: absolute; top: 0; left: calc(50% + 2.5rem); height: 100%; width: auto; pointer-events: none; -webkit-mask: linear-gradient(90deg, #000 80%, transparent); mask: linear-gradient(90deg, #000 80%, transparent); }
+.map path { fill: none; }
+.map .grat { stroke: rgba(255,255,255,.07); }
+.map .land { fill: #1a2d43; stroke: var(--navy); stroke-width: 1.2; }
+.map .home { fill: #5b7390; }
+.map .link { stroke: var(--accent-lt); stroke-width: 2.5; stroke-dasharray: 1; }
+.map .pin { fill: var(--accent-lt); }
+.map .halo { fill: none; stroke: var(--accent-lt); stroke-width: 1.5; opacity: .6; }
+.map text { font: 500 30px var(--serif); fill: var(--white); }
+.scenes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3.5rem; list-style: none; }
+.scenes svg { display: block; width: 100%; height: auto; background: var(--ice-2); }
+.scenes p { margin: 1.1rem 0 0; font: 500 1.35rem/1.28 var(--serif); color: var(--ink); text-wrap: pretty; }
+.scenes path, .scenes circle { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.scenes .paper { fill: var(--white); stroke: var(--border-2); }
+.scenes .text { stroke: var(--border-2); stroke-width: 4; }
+.scenes .sky { fill: #dbe2ec; stroke: none; }
+.scenes .solid { fill: var(--navy-2); stroke: none; }
+.scenes .lit { fill: #dbe2ec; stroke: none; }
+.scenes .lit-line { stroke: rgba(255,255,255,.5); stroke-width: 4; }
+.scenes .gap { stroke: var(--accent); stroke-width: 2; }
+.scenes .gap { stroke-dasharray: 5 5; }
+.scenes text { font: 500 15px var(--sans); fill: var(--ink); }
+.scenes .odd { font-weight: 700; fill: var(--accent); text-decoration: underline; }
+.scenes .q { font: 600 26px var(--serif); fill: var(--accent); }
+.weigh { display: block; width: 100%; max-width: 520px; height: auto; margin-top: 2.5rem; background: var(--ice-2); }
+.weigh path { fill: none; stroke: var(--border-2); stroke-width: 1.5; }
+.weigh .src path, .weigh .report { fill: var(--white); }
+.weigh .src .gap { fill: none; stroke: #858d9b; stroke-dasharray: 5 5; }
+.weigh .top { stroke: var(--accent); stroke-width: 4; }
+.weigh .flow { stroke: var(--accent); stroke-width: 2.5; }
+.weigh .part { stroke-dasharray: 9 6; }
+.weigh .none { stroke: #858d9b; stroke-width: 2; stroke-dasharray: 2 6; }
+.weigh text { font: 500 15px var(--sans); fill: var(--ink); }
+.weigh .dim { fill: var(--ink-muted); }
+.weigh .out { font: 500 21px var(--serif); }
+.visit { background: var(--navy); }
+.visit figcaption { padding: 0 1.5rem 1.25rem; font-size: .8rem; color: rgba(255,255,255,.7); }
+.site { display: block; width: 100%; height: auto; }
+.site path { stroke: var(--navy); stroke-width: .8; stroke-linejoin: round; }
+.site .ground { fill: #1a2d43; }
+.site .mesh { fill: none; stroke: rgba(255,255,255,.07); }
+.site .f1 { fill: #d5dde8; }
+.site .f2 { fill: #8ea1b8; }
+.site .f3 { fill: #5b7390; }
+.site .plan { fill: none; stroke: var(--accent-lt); stroke-width: 2; stroke-dasharray: 7 5; }
+.site .lead { stroke: rgba(255,255,255,.65); stroke-width: 1; }
+.site .pt { fill: var(--accent-lt); }
+.site text { font: 500 15px var(--sans); fill: var(--white); }
+@media (prefers-reduced-motion: no-preference) {
+	.map .link { animation: draw 1.8s .3s cubic-bezier(.65,0,.35,1) backwards; }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .registration { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
 .registration h2 { margin-bottom: .85rem; font: 500 .73rem/1.5 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-muted); }
 .registration p { margin: 0; font: 500 1.25rem/1.45 var(--serif); color: var(--ink); overflow-wrap: anywhere; }
@@ -332,7 +381,12 @@ footer a:hover, #cookie-prefs:hover { color: var(--white); }
 }
 @media (max-width: 1000px) {
 	.grid-3, .inquiry, .hero-grid, .split { grid-template-columns: 1fr; }
-	.route { max-width: 340px; margin: 0; }
+	.page-hero.with-map { padding-bottom: 0; }
+	.with-map .map { position: static; display: block; height: 26rem; margin: 2rem 0 0 max(0px, 50% - 14rem); }
+	.map text { font-size: 38px; }
+	.scenes { grid-template-columns: 1fr 1fr; }
+	.visit { max-width: 560px; }
+	.close { gap: 0; }
 	.sheet { max-width: 560px; }
 	.included, .included:has(> :nth-child(4):last-child), .included:has(> :nth-child(7):last-child) { grid-template-columns: 1fr 1fr; }
 }
@@ -349,6 +403,9 @@ footer a:hover, #cookie-prefs:hover { color: var(--white); }
 }
 @media (max-width: 600px) {
 	.ask a, .areas > li, .refusals.two { grid-template-columns: 1fr; }
+	.scenes { grid-template-columns: 1fr; gap: 2rem; }
+	.site text { font-size: 18px; }
+	.weigh text { font-size: 17px; }
 	.areas ul { grid-column: 1; }
 	.ask .n { grid-area: auto; order: 1; }
 	.actions .btn { flex: 1 1 100%; }
