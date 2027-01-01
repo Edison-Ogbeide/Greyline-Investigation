@@ -4,6 +4,7 @@ group: "For your business"
 title: "Business and supplier due diligence"
 question: "Can I trust this company before I sign?"
 line: "Checks on a partner, supplier or investment, once or on a regular cycle."
+drawing: due-diligence.svg
 description: "Due diligence on a business partner, supplier or investment: ownership, past insolvencies, litigation, financial distress and undisclosed links. Once or repeated."
 intro: "A company search tells you that a business exists and files its accounts. We look at the people behind it, what happened to their earlier companies, and what they haven't mentioned."
 checks:

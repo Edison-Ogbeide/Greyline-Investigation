@@ -4,6 +4,7 @@ group: "For your business"
 title: "Pre-hire vetting"
 question: "Is this candidate who they say they are?"
 line: "Checks for senior and trusted roles that go beyond references."
+drawing: pre-hire.svg
 description: "Pre-employment vetting for senior and trusted roles: work history, qualifications, directorships, sanctions and public online conduct."
 intro: "References come from people the candidate has chosen. For roles that involve money, access or your reputation, we check the history independently."
 checks:

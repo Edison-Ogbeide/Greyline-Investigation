@@ -4,6 +4,7 @@ group: "For you and your family"
 title: "Digital exposure review"
 question: "What can someone find out about me, or about our directors?"
 line: "What is public about you or your leadership, and what to fix first."
+drawing: exposure.svg
 strapline: "What a fraudster, journalist or stranger can find out about you or your leadership."
 description: "Find out what is public about you or your directors: home addresses, data breaches, fake accounts and fraud risk, with a list of what to fix first."
 intro: "A convincing scam starts with research: a home address, an old password, a holiday photo, the name of a finance manager. We do that research first, show you what is out there and tell you what to fix."

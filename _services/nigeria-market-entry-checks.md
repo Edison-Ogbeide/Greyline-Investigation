@@ -4,6 +4,7 @@ group: "For your business"
 title: "Nigeria market entry checks"
 question: "Is this Nigerian business what it says it is?"
 line: "Company records checked, and premises visited in person."
+drawing: market-entry.svg
 strapline: "Know who you are dealing with before you trade, invest or appoint a partner in Nigeria."
 description: "Checks on Nigerian partners, distributors, agents and suppliers before you trade or invest: registration, ownership, premises, track record and sanctions."
 intro: "A website, a registration certificate and a good video call don't show you an empty office. We check the records and send someone to look on the ground. You deal with one UK company that is accountable for both."

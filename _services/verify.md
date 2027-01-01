@@ -5,6 +5,7 @@ permalink: /products/verify/
 title: "Site verification in Nigeria"
 question: "Is my building, land or property in Nigeria what I've been told?"
 line: "Someone independent visits and sends you dated photos and a report."
+drawing: site-visit.svg
 description: "Independent site visits in Nigeria for owners and investors abroad. We check building progress, land and property, with dated photos, GPS and a written report."
 intro: "When you are paying for a build or a purchase from abroad, the person sending you updates is often the person being paid. We send someone independent to look."
 checks:

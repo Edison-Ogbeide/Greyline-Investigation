@@ -2,11 +2,14 @@
 title: "Services"
 description: "Background checks, fraud checks, due diligence, pre-hire vetting, digital evidence and site verification in Nigeria. Each one ends in a written report."
 ---
-<section class="page-hero">
+<section class="page-hero with-art">
 	<div class="container">
+		<div>
 		<span class="eyebrow">Services</span>
 		<h1>What do you need to <em>find out?</em></h1>
 		<p>Each service answers one question and ends in a written report. The fee is fixed and agreed in writing before we start.</p>
+		</div>
+		{% include drawings/services-hero.svg %}
 	</div>
 </section>
 {% include breadcrumb.html %}
@@ -21,9 +24,10 @@ description: "Background checks, fraud checks, due diligence, pre-hire vetting, 
 			<hr class="rule">
 			<p>{{ g.line }}</p>
 		</div>
-		<div class="grid-2">
+		<div class="{% if list.size == 3 %}grid-3{% else %}grid-2{% endif %}">
 			{% for s in list %}
 			<a href="{{ s.url }}" class="card">
+				{% if s.drawing %}{% include drawings/{{ s.drawing }} %}{% endif %}
 				<h3>{{ s.title }}</h3>
 				<p><strong>{{ s.question }}</strong> {{ s.line }}</p>
 				<span class="go" aria-hidden="true">Explore &rarr;</span>

@@ -4,6 +4,7 @@ group: "For you and your family"
 title: "Pre-commitment vetting"
 question: "Who am I about to marry, move in with or buy a home with?"
 line: "A thorough background check before a decision that is hard to undo."
+drawing: pre-commitment.svg
 description: "Background checks before marriage, moving in together, sponsoring a visa or buying property with a partner. Discreet, sourced and explained on a call."
 intro: "Before you marry, move in, sponsor a visa or put your money into a shared home, we check that what you have been told is true. You don't need a particular suspicion to ask."
 checks:

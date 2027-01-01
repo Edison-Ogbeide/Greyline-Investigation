@@ -4,6 +4,7 @@ group: "For you and your family"
 title: "Romance fraud check"
 question: "Is the person I met online real?"
 line: "We test the photos, the story and the requests for money."
+drawing: romance-fraud.svg
 description: "Met someone online and something feels off? We check their photos, identity and story against known romance fraud patterns, usually within 48 to 72 hours."
 intro: "You met someone online and part of the story doesn't add up. We look at the photos, the claims and the requests they have made, and tell you plainly what we think is going on."
 alert: "If you have already sent money, contact your bank and the police straight away. Don't wait for our report."

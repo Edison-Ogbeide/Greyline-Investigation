@@ -4,6 +4,7 @@ group: "Property and evidence"
 title: "Digital evidence preservation"
 question: "How do I keep this evidence, and what does it show?"
 line: "We capture, record and examine digital material before it disappears."
+drawing: evidence.svg
 strapline: "We capture, record and examine digital material before it changes or disappears."
 description: "We capture posts, messages, accounts and files before they disappear, log how we did it, and check for editing or AI generation. For harassment, fraud and disputes."
 intro: "Posts get deleted. Accounts vanish. A screenshot on its own is easy to challenge. We capture the material properly, record how and when we did it, and set out what it shows."
